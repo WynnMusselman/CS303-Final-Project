@@ -1,30 +1,20 @@
-import { MongoClient, Db, Collection } from 'mongodb';
-
-const MONGO_URI = process.env.MONGO_URI as string;
-
-if(!MONGO_URI) {
-    throw new Error('MongoDB URI is missing');
-}
+import { MongoClient, type Collection } from "mongodb";
 
 const DB_NAME = "gameSocial";
 export const POSTS_COLLECTION = "posts";
 export const PROFILES_COLLECTION = "users";
 
 let client: MongoClient | null = null;
-let db: Db | null = null;
 
-aysnc function connect(): Promise<Db>{
-    if(!client) {
-        client = new MongoClient(MONGO_URI);
-        await client.connect();
+export default async function getCollection(name: string): Promise<Collection> {
+    if (!client) {
+        const url = process.env.MONGO_URL;
+        if (!url) {
+            throw new Error("MONGO_URL is missing from .env.local");
+        }
+        client = new MongoClient(url);
     }
-    return client.db(DB_NAME);
-}
 
-export default async function getCollection( collectionName: string ): Promise<Collection> {
-    if(!db){
-        db = await connect();
-    }
-    return db.collection(collectionName);
-
+    await client.connect();
+    return client.db(DB_NAME).collection(name);
 }
