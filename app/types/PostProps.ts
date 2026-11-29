@@ -1,6 +1,7 @@
 
 export type PostProps = {
-    id: number;
+    id: string | number;
+    legacyId?: number;
     username: string;
     title: string;
     content: string;
