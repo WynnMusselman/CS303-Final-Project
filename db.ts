@@ -8,7 +8,7 @@ let client: MongoClient | null = null;
 
 export default async function getCollection(name: string): Promise<Collection> {
     if (!client) {
-        const url = process.env.MONGO_URL;
+        const url = process.env.MONGO_URI;
         if (!url) {
             throw new Error("MONGO_URL is missing from .env.local");
         }

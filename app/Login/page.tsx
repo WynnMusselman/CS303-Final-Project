@@ -1,5 +1,4 @@
-import { ObjectId } from 'mongodb';
-import clientPromise from './mongodb';
+import getCollection, { PROFILES_COLLECTION } from "@/db";
 
 export default function login(){
     return(

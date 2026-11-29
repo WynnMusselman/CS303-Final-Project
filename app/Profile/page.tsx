@@ -1,5 +1,4 @@
-//this is the static profile page that everyone's page
-//is based off of
+//this is the static profile page that everyone's page is based off of
 
 "use client"
 
