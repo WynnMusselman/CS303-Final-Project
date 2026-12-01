@@ -1,6 +1,6 @@
 //this is the static profile page that everyone's page is based off of
 
-"use client"
+// "use client" - only needs this if i am using a react hook
 
 import {ProfileProps} from "@/app/types/ProfileProps";
 import {PostProps} from "@/app/types/PostProps";
@@ -10,7 +10,7 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
 
     return(
         <main>
-            <img src = {user.picture} alt = "`${user.username}`'s profile picture"/>
+            <img src = {user.picture} alt = "{${user.username}'s profile picture}"/>
             <h2>{user.username}</h2>
             <div>
                 {

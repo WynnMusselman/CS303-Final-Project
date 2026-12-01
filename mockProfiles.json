@@ -1,13 +1,12 @@
 {
   "mockProfiles": [
     {
-      "username": "user1245",
-      "password": "password123456",
+      "username": "user12345",
       "picture": "https://imgflip.com/s/meme/Cute-Cat.jpg",
       "posts": [
         {
           "id": 1,
-          "username": "user1",
+          "username": "user12345",
           "title": "my post",
           "content": "content of post",
           "tags": ["Switch", "Playstation", "XBox"],

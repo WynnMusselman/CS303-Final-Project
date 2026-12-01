@@ -2,7 +2,7 @@ import {PostProps} from "@/app/types/PostProps";
 
 export type ProfileProps = {
     username: string;
-    password: string;
+    // password: string; it's unsafe to have the password here
     picture: string; //url of profile picture
     posts: PostProps[];
     liked_tags: string[];
