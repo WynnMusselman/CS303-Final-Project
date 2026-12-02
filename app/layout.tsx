@@ -13,7 +13,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <body>
             <Header/>
             <Nav />
-            {children}
+            <main>
+                {children}
+            </main>
         </body>
     </html>
   );
