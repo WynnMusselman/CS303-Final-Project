@@ -17,7 +17,7 @@ export default function WelcomePage() {
             <h4>Share</h4>
             <h4>Connect</h4>
 
-            <Link href="/Home">Click Here To See What Games People Are Playing!</Link>
+            <Link href="/">Click Here To See What Games People Are Playing!</Link>
         </StyledContainer>
     )
 }
