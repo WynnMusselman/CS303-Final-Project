@@ -13,12 +13,14 @@ export default function Nav(){
             <ul>
                 {!userLoggedIn ? (
                     <>
+                        <li><Link href="/Welcome">Welcome</Link></li>
                         <li><Link href = "/">Home</Link></li>
                         <li><Link href = "/Login">Login</Link></li>
                     </>
 
                 ) : (
                         <>
+                            <li><Link href="/Welcome">Welcome</Link></li>
                             <li><Link href = "/">Home</Link></li>
                             <li><Link href = "/Profile">Profile</Link></li>
                         </>
