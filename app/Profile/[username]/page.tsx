@@ -1,16 +1,21 @@
 //a dynamic user profile
-import getCollection, {PROFILES_COLLECTION} from "@/db";
 import ProfilePreview from "@/app/components/ProfilePreview";
+import {getUser} from "@/lib/users";
 
+export default async function userProfile({params}: { params: Promise<{ username: string }>; }){
 
-export default async function userProfile({params,}: { params: Promise<{ username: string }>; }){
     const { username } = await params;
+    const user = await getUser(username);
 
-    const profileCollection = await getCollection(PROFILES_COLLECTION);
-    const user = await profileCollection.findOne({username});
+    //if no profile with that username exists
+    if(!user) {
+        console.log("No user found");
+        return null;
+    }
 
     return (
         <>
+            {/* return the full profile */}
             <ProfilePreview user = {user} />
         </>
     )
