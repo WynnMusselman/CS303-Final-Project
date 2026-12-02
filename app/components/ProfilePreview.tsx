@@ -4,7 +4,7 @@
 
 import {ProfileProps} from "@/app/types/ProfileProps";
 import {PostProps} from "@/app/types/PostProps";
-import {useState} from "react";
+// import {useState} from "react";
 
 export default function ProfilePage({ user }: { user: ProfileProps }){
 
