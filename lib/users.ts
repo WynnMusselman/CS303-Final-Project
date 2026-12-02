@@ -4,14 +4,21 @@ import getCollection, { PROFILES_COLLECTION } from "@/db";
 import type { ProfileProps } from "@/app/types/ProfileProps";
 import {PostProps} from "@/app/types/PostProps";
 
-export async function getUser(username: string): Promise<ProfileProps> {
+export async function getUser(username: string): Promise<ProfileProps | null> {
     const collection = await getCollection(PROFILES_COLLECTION);
-    const data = await collection.find({username}).toArray();
+    const user = await collection.findOne({username: username.toLowerCase()});
 
-    return data.reverse().map((user) => ({
+    //if no profile with that username exists
+    if(!user) {
+        console.log("No user found");
+        return null;
+    }
+
+    //returns the given user with all of their information
+    return {
         username: user.username,
         picture: user.picture,
         posts: user.posts,
         liked_tags: user.liked_tags,
-    }));
+    };
 }
