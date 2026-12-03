@@ -9,7 +9,7 @@ export default function PostDetails({ posts }: { posts: PostProps[] }) {
     const { id } = useParams();
     const post = posts.find((item) =>
         item.id === id ||
-        (item.legacyId !== undefined && String(item.legacyId) === id)
+        (item.legacyId !== undefined && `${item.legacyId}` === id)
     );
 
     return (
@@ -21,7 +21,13 @@ export default function PostDetails({ posts }: { posts: PostProps[] }) {
                     <h1>{post.title}</h1>
                     <p>By {post.username}</p>
                     <p className={styles.postContent}>{post.content}</p>
-                    {post.tags.length > 0 && <p>#{post.tags.join(" #")}</p>}
+                    {post.tags.length > 0 && (
+                        <p>
+                            {post.tags.map((tag, index) => (
+                                <span key={index}>#{tag} </span>
+                            ))}
+                        </p>
+                    )}
                     <p>{post.likes} likes · {post.dislikes} dislikes</p>
                 </article>
             ) : (

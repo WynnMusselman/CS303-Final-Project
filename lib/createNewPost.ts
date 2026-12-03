@@ -1,20 +1,21 @@
 "use server";
 
 import getCollection, { POSTS_COLLECTION } from "@/db";
+import { removeLeadingHash, trimText } from "@/lib/postText";
 
 export default async function createNewPost(title: string, content: string, tag: string) {
     if (typeof title !== "string" || typeof content !== "string" || typeof tag !== "string") {
         return { error: "Enter a title and content." };
     }
 
-    const cleanTitle = title.trim();
-    const cleanContent = content.trim();
+    const cleanTitle = trimText(title);
+    const cleanContent = trimText(content);
 
     if (!cleanTitle || !cleanContent) {
         return { error: "Enter a title and content." };
     }
 
-    const tagText = tag.startsWith("#") ? tag.slice(1) : tag;
+    const tagText = removeLeadingHash(tag);
     const allowed = "abcdefghijklmnopqrstuvwxyz0123456789-_";
 
     if (tag === "#") {

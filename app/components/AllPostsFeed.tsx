@@ -4,37 +4,39 @@ import { useState } from "react";
 import type { PostProps } from "@/app/types/PostProps";
 import PostPreview from "@/app/components/PostPreview";
 import styles from "@/app/posts.module.css";
+import { lowercaseText, removeLeadingHash, trimText } from "@/lib/postText";
 
 export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
     const [search, setSearch] = useState("");
     const [selectedTag, setSelectedTag] = useState("");
-
     const tags = ["nintendo", "steam"];
+    const visiblePosts: PostProps[] = [];
+    const term = removeLeadingHash(lowercaseText(trimText(search)));
+
     for (const post of posts) {
+        let matchesTag = selectedTag === "";
+        let searchText = lowercaseText(post.title + " " + post.content);
+
         for (const tag of post.tags) {
-            const name = tag.toLowerCase();
-            if (!tags.includes(name)) {
+            const name = lowercaseText(tag);
+            searchText += " " + name;
+            if (name === selectedTag) {
+                matchesTag = true;
+            }
+            if (tags.findIndex((knownTag) => knownTag === name) === -1) {
                 tags.push(name);
             }
         }
+        if (matchesTag && searchText.includes(term)) {
+            visiblePosts.push(post);
+        }
     }
-
-    const query = search.trim().toLowerCase();
-    const term = query.startsWith("#") ? query.slice(1) : query;
-
-    const visiblePosts = posts.filter((post) => {
-        const postTags = post.tags.map((tag) => tag.toLowerCase());
-        const text = [post.title, post.content, ...postTags].join(" ").toLowerCase();
-        const matchesTag = selectedTag === "" || postTags.includes(selectedTag);
-        return matchesTag && text.includes(term);
-    });
 
     return (
         <>
             <div className={styles.searchRow}>
                 <label htmlFor="post-search">Find Games</label>
                 <div className={styles.searchBox}>
-                    <span aria-hidden="true">🔍︎</span>
                     <input
                         id="post-search"
                         type="search"
