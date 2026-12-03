@@ -13,37 +13,37 @@ export default function NewPostForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [savedId, setSavedId] = useState("");
 
-    async function submitPost() {
+    function submitPost() {
         if (isSubmitting) return;
 
         setMessage("");
         setSavedId("");
         setIsSubmitting(true);
 
-        try {
-            const result = await createNewPost(title, content, tag);
+        createNewPost(title, content, tag)
+            .then((result) => {
+                if (result.error !== undefined) {
+                    setMessage(result.error);
+                    return;
+                }
 
-            if (result.error !== undefined) {
-                setMessage(result.error);
-                return;
-            }
-
-            setSavedId(result.id);
-            setTitle("");
-            setContent("");
-            setTag("");
-        } catch {
-            setMessage("Could not save your post. Try again.");
-        } finally {
-            setIsSubmitting(false);
-        }
+                setSavedId(result.id);
+                setTitle("");
+                setContent("");
+                setTag("");
+            })
+            .catch(() => setMessage("Could not save your post. Try again."))
+            .finally(() => setIsSubmitting(false));
     }
 
     return (
-        <form onSubmit={async (event) => {
-            event.preventDefault();
-            await submitPost();
-        }} aria-label="Create post">
+        <form
+            onSubmit={(event) => {
+                event.preventDefault();
+                submitPost();
+            }}
+            aria-label="Create post"
+        >
             <div className={styles.formPanel}>
                 <input
                     className={styles.field + " " + styles.titleField}
