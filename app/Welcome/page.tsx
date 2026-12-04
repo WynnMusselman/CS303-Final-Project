@@ -4,7 +4,7 @@ import Link from "next/link";
 import styled from "styled-components";
 
 const StyledContainer = styled.div`
-    background-color: #FFDADA;
+    background-color: #e7faff;
 `
 
 
