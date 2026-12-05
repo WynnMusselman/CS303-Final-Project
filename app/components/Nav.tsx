@@ -1,32 +1,79 @@
 import Link from "next/link";
+import styled from "styled-components";
 
 //Different nav bars for when the user is signed in and for when they are not signed in
 //When the user is not signed in then the page will display --> Main Feed/Home, Login
 //When the user is signed in then the page will display --> Main Feed/Home, Profile
 //Home --> main feed where user can search posts and see feed of posts
 
+const StyledNav = styled.div`
+    width: 10%;
+    background-color: #e7faff;
+
+    @media screen and (max-width: 1000px){
+        width: 100%;
+    }
+`
+
+const StyledUl = styled.div`
+    padding-left:0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    
+    @media screen and (max-width: 1000px){
+        padding-left: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+`
+
+const StyledLi = styled.div`
+    border: solid #FFDADA 1px;
+    background-color: #FFDADA;
+    text-align: center;
+    margin: 30% auto;
+    width: 80%;
+    
+    
+    @media screen and (max-width: 1000px){
+        border: solid #FFDADA 1px;
+        text-align: center;
+        margin: 3%;
+    }
+`
+
+const StyledLink = styled(Link)`
+    text-decoration: none;
+    color: darkblue;
+`
+
+
+
 export default function Nav(){
     const userLoggedIn = false;
 
     return(
-        <nav>
-            <ul>
+        <StyledNav>
+            <StyledUl>
                 {!userLoggedIn ? (
                     <>
-                        <li><Link href="/Welcome">Welcome</Link></li>
-                        <li><Link href = "/">Home</Link></li>
-                        <li><Link href = "/Login">Login</Link></li>
+                        <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>
+                        <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>
+                        <StyledLi><StyledLink href = "/Login">Login</StyledLink></StyledLi>
                     </>
 
                 ) : (
                         <>
-                            <li><Link href="/Welcome">Welcome</Link></li>
-                            <li><Link href = "/">Home</Link></li>
-                            <li><Link href = "/Profile">Profile</Link></li>
+                            <StyledLi><Link href="/Welcome">Welcome</Link></StyledLi>
+                            <StyledLi><Link href = "/">Home</Link></StyledLi>
+                            <StyledLi><Link href = "/Profile">Profile</Link></StyledLi>
                         </>
                     )
                 }
-            </ul>
-        </nav>
+            </StyledUl>
+        </StyledNav>
     )
 }
