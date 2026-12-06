@@ -6,6 +6,11 @@ const GlobalStyle = createGlobalStyle`
         box-sizing: border-box;
         margin: 0;
     }
+    
+    body{
+        background-color: #e7faff;
+    }
+    
 `
 
 export default function GlobalStyles() {
