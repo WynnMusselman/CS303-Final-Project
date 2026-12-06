@@ -1,3 +1,5 @@
+
+
 import { MongoClient, type Collection, ServerApiVersion } from "mongodb"
 
 if (!process.env.MONGO_URL) {
@@ -30,6 +32,8 @@ if (process.env.NODE_ENV === "development") {
     // In production mode, it's best to not use a global variable.
     client = new MongoClient(uri, options)
 }
+
+export {client}; //Client needs to be exported so that auth.ts can be able to use it
 
 
 const DB_NAME = "gameSocial";
