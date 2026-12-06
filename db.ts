@@ -1,10 +1,40 @@
-import { MongoClient, type Collection } from "mongodb";
+import { MongoClient, type Collection, ServerApiVersion } from "mongodb"
+
+if (!process.env.MONGO_URL) {
+    throw new Error('Invalid/Missing environment variable: "MONGO_URL"')
+}
+
+const uri = process.env.MONGO_URL
+const options = {
+    serverApi: {
+        version: ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+    },
+}
+
+let client: MongoClient
+
+if (process.env.NODE_ENV === "development") {
+    // In development mode, use a global variable so that the value
+    // is preserved across module reloads caused by HMR (Hot Module Replacement).
+    let globalWithMongo = global as typeof globalThis & {
+        _mongoClient?: MongoClient
+    }
+
+    if (!globalWithMongo._mongoClient) {
+        globalWithMongo._mongoClient = new MongoClient(uri, options)
+    }
+    client = globalWithMongo._mongoClient
+} else {
+    // In production mode, it's best to not use a global variable.
+    client = new MongoClient(uri, options)
+}
+
 
 const DB_NAME = "gameSocial";
 export const POSTS_COLLECTION = "posts";
 export const PROFILES_COLLECTION = "users";
-
-let client: MongoClient | null = null;
 
 export default async function getCollection(name: string): Promise<Collection> {
     if (!client) {
@@ -14,6 +44,7 @@ export default async function getCollection(name: string): Promise<Collection> {
         }
         client = new MongoClient(url);
     }
+
 
     await client.connect();
     return client.db(DB_NAME).collection(name);
