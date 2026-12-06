@@ -63,19 +63,17 @@ export default function NewPostForm() {
                 />
                 <input
                     className={styles.field}
-                    aria-label="Tag"
+                    aria-label="Tags"
                     aria-describedby="post-tag-hint"
-                    placeholder="Tag your post: e.g. #nintendo"
+                    placeholder="Tags: e.g. #nintendo"
                     value={tag}
                     onChange={(event) => setTag(event.target.value)}
                 />
-                <p id="post-tag-hint">*Use lowercases, numbers, -, _, and no spaces.</p>
-                {message && <p role="alert">{message}</p>}
-                {savedId && (
-                    <p role="status">
-                        Post published. <Link href={"/posts/" + savedId}>View Post</Link>
-                    </p>
-                )}
+                <p id="post-tag-hint">
+                    Optional. Start each tag with # and separate tags with one space.
+                    Use lowercase letters, numbers, hyphens, or underscores.
+                </p>
+                {message && <p className={styles.formError} role="alert">{message}</p>}
             </div>
 
             <div className={styles.formActions}>
@@ -89,6 +87,12 @@ export default function NewPostForm() {
                 <Link className={styles.button + " " + styles.profileLink} href="/Profile">
                     Profile
                 </Link>
+
+                {savedId && (
+                    <p role="status">
+                        Post published. <Link href={"/posts/" + savedId}>View your post</Link>
+                    </p>
+                )}
             </div>
         </form>
     );
