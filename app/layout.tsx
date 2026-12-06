@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Nav from "@/app/components/Nav";
 import styled from "styled-components";
+import GlobalStyles from "@/app/components/GlobalStyles";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -18,6 +19,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
       <html lang="en">
         <body>
+        <GlobalStyles />
+
         <Header/>
         <StyledContainer>
             <Nav />
