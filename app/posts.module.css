@@ -184,6 +184,11 @@
 .composer {
     padding-top: 4rem;
     background: #eaf9fe;
+    font-family: "Mouse Memoirs", "Arial Narrow", sans-serif;
+}
+
+.formError {
+    color: #c90000;
 }
 
 .formPanel {

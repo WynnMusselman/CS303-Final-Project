@@ -15,16 +15,31 @@ export default async function createNewPost(title: string, content: string, tag:
         return { error: "Enter a title and content." };
     }
 
-    const tagText = removeLeadingHash(tag);
-    const allowed = "abcdefghijklmnopqrstuvwxyz0123456789-_";
-
-    if (tag === "#") {
-        return { error: "Enter a tag after #, or leave the field blank." };
+    if (tag.startsWith(" ") || tag.endsWith(" ") || tag.includes("  ")) {
+        return { error: "Use exactly one space between tags, with no spaces at the start or end." };
     }
 
-    for (const character of tagText) {
-        if (!allowed.includes(character)) {
-            return { error: "Use lowercase letters, numbers, hyphens, or underscores. No spaces." };
+    const tags: string[] = [];
+    const allowed = "abcdefghijklmnopqrstuvwxyz0123456789-_";
+    let token = "";
+
+    for (const character of tag + " ") {
+        if (character !== " ") {
+            token += character;
+        } else if (token !== "") {
+            if (!token.startsWith("#") || token.length === 1) {
+                return { error: "Start each tag with # followed by a name. Spaces go between tags." };
+            }
+
+            const name = removeLeadingHash(token);
+            for (const tagCharacter of name) {
+                if (!allowed.includes(tagCharacter)) {
+                    return { error: "Use lowercase letters, numbers, hyphens, or underscores in each tag." };
+                }
+            }
+
+            tags.push(name);
+            token = "";
         }
     }
 
@@ -33,7 +48,7 @@ export default async function createNewPost(title: string, content: string, tag:
         username: "guest",
         title: cleanTitle,
         content: cleanContent,
-        tags: tagText ? [tagText] : [],
+        tags,
         likes: 0,
         dislikes: 0,
     });
