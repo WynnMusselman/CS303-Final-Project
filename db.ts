@@ -1,4 +1,5 @@
-
+//We referenced the mongodb and auth.js connector documentation to implement db.ts as well as referenced Next.JS lab 3 for getCollection()
+//mongodb + auth.js connector documentation --> https://authjs.dev/getting-started/adapters/mongodb#setup
 
 import { MongoClient, type Collection, ServerApiVersion } from "mongodb"
 

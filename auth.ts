@@ -1,4 +1,4 @@
-//I referenced the mongodb and auth.js connector to implement auth.ts --> https://authjs.dev/getting-started/adapters/mongodb#setup
+//I referenced the OAuth with GitHub documentation to implement auth.ts --> https://authjs.dev/guides/configuring-github
 
 import NextAuth from "next-auth";
 import GitHub from "next-auth/providers/github";
