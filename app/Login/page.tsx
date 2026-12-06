@@ -15,7 +15,6 @@
 //I approached the user login page by reading and understanding the documentation
 //from Auth.js --> https://authjs.dev/getting-started/session-management/login
 
-import { auth } from "@/auth";
 import { signIn } from "@/auth"; //I needed to add signIn to my auth.ts
 import styled from "styled-components";
 
@@ -54,34 +53,6 @@ export function SignIn() {
     );
 }
 
-const StyledInfo = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 10% auto;
-    
-`
-
-export async function DisplayInfo() {
-    const session = await auth()
-
-    if (!session?.user)
-        return null
-
-    return (
-        <StyledInfo>
-
-            {session.user.image ? (
-                <img src={session.user.image} alt="Image of user's GitHub profile picture." />
-            ) : null
-            }
-
-            <br/>
-            <h3>{session.user.name}</h3>
-            <h3>{session.user.email}</h3>
-        </StyledInfo>
-    )
-}
 
 //From the Auth.js documentation, I adapted the functions SignIn and DisplayInfo
 //and I call these functions in Login()
@@ -90,12 +61,5 @@ export async function DisplayInfo() {
 
 
 export default async function Login() {
-    const session = await auth();
-
-    //if(session?.user){
-      //  return <DisplayInfo/>;
-    //} else {
-    //    return <SignIn/>;
-    //}
-
+    return <SignIn />
 }

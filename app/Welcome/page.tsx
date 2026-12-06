@@ -5,6 +5,23 @@ import styled from "styled-components";
 
 const StyledContainer = styled.div`
     background-color: #e7faff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 3rem 1rem;
+    
+`
+
+const StyledLink = styled(Link)`
+    text-decoration: none;
+    border: 4px dotted pink;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    overflow-wrap: break-word; //I learned this from 
+    
 `
 
 
@@ -17,7 +34,7 @@ export default function WelcomePage() {
             <h4>Share</h4>
             <h4>Connect</h4>
 
-            <Link href="/">Click Here To See What Games People Are Playing!</Link>
+            <StyledLink href="/">Click Here To See What Games People Are Playing!</StyledLink>
         </StyledContainer>
     )
 }
