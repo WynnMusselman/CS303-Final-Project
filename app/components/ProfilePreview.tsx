@@ -5,6 +5,7 @@
 import {ProfileProps} from "@/app/types/ProfileProps";
 import {PostProps} from "@/app/types/PostProps";
 import styled from "styled-components";
+import PostPreview from "@/app/components/PostPreview";
 // import {useState} from "react";
 
 const TwoColStyled = styled.div`
@@ -12,8 +13,13 @@ const TwoColStyled = styled.div`
     flex-direction: row;
     width: 100%;
     text-align: center;
-    margin: 2%;
+    margin: 3%;
 `;
+
+const H3Styled = styled.h3`
+    margin-top: 2%;
+    font: calc(2px + 1.5vw);
+`
 
 // profile pic styling
 const PicContainer = styled.div`
@@ -26,17 +32,37 @@ const ImgStyled = styled.img `
     border-radius: 50px;
 `;
 
-// username styling
-const UsernameContainer = styled.div`
+// profile info styling
+const InfoContainer = styled.div`
     width: 70%;
-    //text-align: center;
+    text-align: left;
     //margin: auto;
 `;
 
+// username styling
 const UsernameStyled = styled.h2`
     border: solid 2px #FFDADA;
     background-color: #FFDADA;
+    height: 8vh;
 `;
+
+// tags styling
+const TagsContainer = styled.ul`
+    display: flex;
+    //flex-flow tutorial: https://www.w3schools.com/cssref/css3_pr_flex-flow.php
+    flex-flow: column wrap;
+
+    border: solid 2px #FFDADA;
+    background-color: #FFDADA;
+    
+    padding-left: 0;
+    list-style: none;
+    height: 20vh;
+`
+
+const TagsStyled = styled.li`
+    margin: 1%;
+`
 
 export default function ProfilePage({ user }: { user: ProfileProps }){
 
@@ -50,25 +76,33 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
                     <ImgStyled src = {user.picture} alt = {`${user.username}'s profile picture`}/>
                 </PicContainer>
 
-                {/* username */}
-                <UsernameContainer>
+                {/* profile information */}
+                <InfoContainer>
+                    {/*username*/}
+                    <H3Styled>Username</H3Styled>
                     <UsernameStyled>{user.username}</UsernameStyled>
-                </UsernameContainer>
+
+                    {/* followed tags */}
+                    <H3Styled>Liked Tags</H3Styled>
+                    <TagsContainer>
+                        {
+                            user.liked_tags.map((tag: string) => (
+                                <TagsStyled key = {tag}>#{tag} </TagsStyled>
+                            ))
+                        }
+                    </TagsContainer>
+
+                </InfoContainer>
 
             </TwoColStyled>
 
-            <div>
-                {
-                    user.liked_tags.map((tag: string) => (
-                        <span key = {tag}>{tag} </span>
-                    ))
-                }
-            </div>
-
+            {/* user's posts */}
             <div>
                 {
                     user.posts.map((post: PostProps) => (
-                        <div key = {post.id}></div>
+                        <div key = {post.id}>
+                            <PostPreview post={post} />
+                        </div>
                     ))
                 }
             </div>

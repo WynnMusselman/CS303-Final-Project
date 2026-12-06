@@ -3,15 +3,71 @@
     {
       "username": "user12345",
       "picture": "https://imgflip.com/s/meme/Cute-Cat.jpg",
+      "bio": "Hey!!! Welcome to my profile!!!!",
       "posts": [
         {
-          "id": 1,
+          "id": 12352245245,
           "username": "user12345",
           "title": "my post",
           "content": "content of post",
-          "tags": ["Switch", "Playstation", "XBox"],
+          "tags": ["switch", "playstation", "xBox"],
           "likes": 10,
           "dislikes": 5
+        },
+        {
+          "id": 456,
+          "username": "user12345",
+          "title": "second post",
+          "content": "this is some content",
+          "tags": ["mario", "luigi", "princesspeach"],
+          "likes": 1000,
+          "dislikes": 20
+        },
+        {
+          "id": 328492384098,
+          "username": "user12345",
+          "title": "I love Playstation games",
+          "content": "Spiderman, GTA, The Last of Us",
+          "tags": ["playstation", "xbox"],
+          "likes": 1000,
+          "dislikes": 20
+        }
+      ],
+      "liked_tags": ["nintendo"]
+    },
+
+
+    {
+      "username": "test_user_2",
+      "picture": "https://preview.redd.it/post-the-best-cat-memes-you-got-in-the-comments-please-v0-kg82lbnu0ste1.png?auto=webp&s=e6f9eee86484f5de3f4e31f3c33b2d07fb982bd5",
+      "bio": "Hey!!! Welcome to my profile!!!!",
+      "posts": [
+        {
+          "id": 12352245245,
+          "username": "test_user_2",
+          "title": "my post",
+          "content": "content of post",
+          "tags": ["switch", "playstation", "xBox"],
+          "likes": 10,
+          "dislikes": 5
+        },
+        {
+          "id": 456,
+          "username": "test_user_2",
+          "title": "second post",
+          "content": "this is some content",
+          "tags": ["mario", "luigi", "princesspeach"],
+          "likes": 1000,
+          "dislikes": 20
+        },
+        {
+          "id": 328492384098,
+          "username": "test_user_2",
+          "title": "I love Playstation games",
+          "content": "Spiderman, GTA, The Last of Us",
+          "tags": ["playstation", "xbox"],
+          "likes": 1000,
+          "dislikes": 20
         }
       ],
       "liked_tags": ["nintendo"]
