@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import styled from "styled-components";
+import videoImg from '../images/videogame.png'
+import Image from "next/image";
 
 const StyledContainer = styled.div`
     background-color: #e7faff;
@@ -12,16 +14,39 @@ const StyledContainer = styled.div`
     gap: 1rem;
     padding: 3rem 1rem;
     
+    h1{
+        font-size: 3rem;
+    }
+    
+    h3{
+        font-size: 2rem;
+    }
+    
+    h4{
+        font-size: 1.5rem;
+    }
+    
+`
+
+const StyledImg = styled(Image)`
+    width: 120px;
+    height: auto;
+   
 `
 
 const StyledLink = styled(Link)`
     text-decoration: none;
-    border: 4px dotted pink;
-    padding: 10px;
+    border: dotted 4px #FFCB56;
+    background-color: #FFEDB9;
+    border-radius: 20px;
+    padding: 12px;
     display: flex;
     align-items: center;
-    overflow-wrap: break-word; //I learned this from 
-    
+`
+
+const StyledText = styled.div`
+    color: black;
+    font-size: 1.1rem;
 `
 
 
@@ -34,7 +59,9 @@ export default function WelcomePage() {
             <h4>Share</h4>
             <h4>Connect</h4>
 
-            <StyledLink href="/">Click Here To See What Games People Are Playing!</StyledLink>
+            <StyledImg src={videoImg} alt="video game controller"/>
+
+            <StyledLink href="/"><StyledText>Click Here To See What Games People Are Playing!</StyledText></StyledLink>
         </StyledContainer>
     )
 }
