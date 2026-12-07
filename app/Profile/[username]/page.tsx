@@ -17,6 +17,8 @@ export default async function userProfile({params}: { params: Promise<{ username
 
     return (
         <>
+            <title>My Profile | Game Finder</title>
+
             {/* return the full profile */}
             <ProfilePreview user = {user} />
         </>

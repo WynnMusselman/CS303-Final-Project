@@ -21,7 +21,7 @@ export default async function createNewProfile(user_username: string, user_pictu
     // if there is already a user with that username
     const user_exists = await profiles.findOne({username: cleanUsername});
     if(user_exists) {
-        return {error: "username already exists"}
+        return {error: "Please enter a valid username."}
     }
 
     const result = await profiles.insertOne({

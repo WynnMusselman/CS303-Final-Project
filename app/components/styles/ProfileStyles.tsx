@@ -57,7 +57,7 @@ export const BioStyled = styled.p`
     border: solid 2px #FFDADA;
     background-color: #FFDADA;
     height: 10vh;
-    font: calc(2px + 1.2vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
+    font: calc(3px + 1.5vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
     padding: 1%;
 `;
 
@@ -66,7 +66,7 @@ export const BioStyled = styled.p`
 export const TagsContainer = styled.ul`
     display: flex;
     //flex-flow tutorial: https://www.w3schools.com/cssref/css3_pr_flex-flow.php
-    flex-flow: column wrap-reverse; //posts will display newest first
+    flex-flow: column wrap; 
     align-content: flex-start;
 
     border: solid 2px #FFDADA;
@@ -87,13 +87,18 @@ export const  PostsStyled = styled.div`
     display: flex;
     flex-flow: row wrap;
     
-    margin: auto;
-    text-align: center;
-    justify-content: center;
+    justify-content: flex-start;
+    
+    background-color: #FFEDB9;
+    border-radius: 20px;
+    
+    margin: auto 3%;
+    width: 90%;
 `;
 
 // an individual post
 export const PostStyled = styled.div`
     margin: 2%;
-    width: 25vw;
+    width: 23vw;
+    
 `;

@@ -59,7 +59,13 @@ const InputStyled = styled.input`
     &::placeholder {
         color: #535985;
     }
+
+    &:focus {
+        border-color: #ba8c23;
+        outline: none;
+    }
 `
+
 
 const TextAreaStyled = styled.textarea`
     resize: vertical; // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/resize - can only be resized vertically, not horizontally
@@ -71,6 +77,11 @@ const TextAreaStyled = styled.textarea`
     
     &::placeholder {
         color: #535985;
+    }
+
+    &:focus {
+        border-color: #ba8c23;
+        outline: none;
     }
 `
 
@@ -84,7 +95,7 @@ const ButtonStyled = styled.button`
     border-radius: 20px;
 
     //https://www.w3schools.com/cssref/css3_pr_align-self.php
-    //align self if used for a singular element in a flexbox
+    //align self is used for a singular element in a flexbox
     align-self: center;
 
     &:hover {
@@ -93,25 +104,75 @@ const ButtonStyled = styled.button`
     }
 `
 
+// if the user enters bad information
+const InputWarning = styled.h3`
+    font: calc(2px + 1.2vw) Monospace, "Arial Narrow", sans-serif;
+    color: #ca2b2b;
+`
+
+//if the profile is successfully created
+const SuccessMessage = styled.a`
+    font: calc(2px + 1.2vw) Monospace, "Arial Narrow", sans-serif;
+    color: #0a951b;
+    text-align: center;
+    margin-top: 4%;
+`
+
+// styling for profile section
+// (most of this styling is in ProfileStyles.tsx to reduce code verbosity)
+
+// override some previous styling so that username has more margin
+const UsernameSpaced = styled(UsernameStyled)`
+    margin: 3%;
+`
+const BioSpaced = styled(BioStyled)`
+    margin: 3%;
+    min-height: 30vh;
+`
+
 export default function NewProfileForm() {
     const [username, setUsername] = useState("");
     const [picture, setPicture] = useState("");
     const [bio, setBio] = useState("");
 
+    // error messages
+    const [userError, setUserError] = useState("");
+    const [pictureErrorMessage, setPictureErrorMessage] = useState("");
+    const [pictureError, setPictureError] = useState(false);
+
+    //success message
+    const [profileCreated, setProfileCreated] = useState("");
+
     function submitProfile(){
+        setProfileCreated("");
+
         createNewProfile(username, picture, bio).then((result) => {
+
             if (result.error !== undefined) {
-                console.log(result.error)
+                //if the user enters a username that already exists
+                setUserError(result.error);
                 return;
             }
-        }).catch(() => ("Could not save your profile. Try again."))
+            setUserError("");
+
+            if(pictureError){
+                setPictureErrorMessage("The image could not load. Please choose a valid image address.");
+                return;
+            }
+            setPictureErrorMessage("");
+
+            //profile successfully created
+            setProfileCreated("Success! Click here to go to profile.");
+
+        }).catch(() => ("Could not save your profile. Try again."));
+
+
+
     }
 
     return (
 
         <>
-            <title>Create Profile</title>
-
             <PageTitle>Create Profile</PageTitle>
 
             {/*form*/}
@@ -133,8 +194,13 @@ export default function NewProfileForm() {
                         name="username"
                         value = {username}
                         placeholder = "username here"
-                        onChange = {(e) => setUsername(e.target.value)}
+                        onChange = {(e) => {
+                            setUsername(e.target.value);
+                            setUserError("");
+                        }}
                     />
+                    {/*the username already exists, so display this text*/}
+                    <InputWarning>{userError}</InputWarning>
                 </InputContainer>
 
                 {/* image address of a photo */}
@@ -145,8 +211,12 @@ export default function NewProfileForm() {
                         name="picture"
                         value = {picture}
                         placeholder = "image address here"
-                        onChange = {(e) => setPicture(e.target.value)}
+                        onChange = {(e) => {
+                            setPicture(e.target.value);
+                            setPictureError(false);
+                        }}
                     />
+                    <InputWarning>{pictureErrorMessage}</InputWarning>
                 </InputContainer>
 
                 <InputContainer>
@@ -160,7 +230,12 @@ export default function NewProfileForm() {
                 </InputContainer>
 
                 {/*submit button*/}
-                <ButtonStyled type="submit" value="Submit">Submit</ButtonStyled>
+                <ButtonStyled
+                    type="submit"
+                    value="Submit"
+                >Submit</ButtonStyled>
+
+                <SuccessMessage href = {`http://localhost:3000/Profile/${username}`}>{profileCreated}</SuccessMessage>
             </FormStyled>
 
 
@@ -169,17 +244,17 @@ export default function NewProfileForm() {
                 <InfoContainer>
                     {
                         (username!=="" ?
-                                <UsernameStyled>{username}'s profile</UsernameStyled>
-                                :
-                                <UsernameStyled>Your Username</UsernameStyled>
+                            <UsernameSpaced>@{username}'s profile</UsernameSpaced>
+                            :
+                            <UsernameSpaced>@your-username</UsernameSpaced>
                         )
                     }
 
                     {
                         (bio !== "" ?
-                            <BioStyled>{bio}</BioStyled>
+                            <BioSpaced>{bio}</BioSpaced>
                                 :
-                            <BioStyled>Welcome to your profile</BioStyled>
+                            <BioSpaced>Welcome to your profile</BioSpaced>
                         )
                     }
                 </InfoContainer>
@@ -187,7 +262,12 @@ export default function NewProfileForm() {
                 <PicContainer>
                     {
                         (picture!=="" ?
-                            <ImgStyled src = {picture} alt = {`${username}'s profile picture`} />
+                            <ImgStyled
+                                src = {picture}
+                                alt = {`${username}'s profile picture`}
+                                //i learned onError from this resource: https://www.w3schools.com/jsref/event_onerror.asp
+                                onError = {() => setPictureError(true)}
+                            />
                                 :
                             <ImgStyled src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXw_APVWoHQ98L5imZ1Rk3r0j3Y-RDmxerOp0mdJIbbsBKCCVoennkogU&s=10" alt = "cat sticking out tongue" />
                         )

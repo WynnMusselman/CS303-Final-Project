@@ -24,10 +24,12 @@ const PageTitle = styled.h2`
     margin: 2%;
 `
 
+
 export default function ProfilePage({ user }: { user: ProfileProps }){
 
     return(
         <>
+
             <PageTitle>{user.username}</PageTitle>
 
             {/* username and photo */}
@@ -65,7 +67,8 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
             {/* user's posts */}
             <PostsStyled>
                 {
-                    user.posts.map((post: PostProps) => (
+                    //reverse posts array first so that newest posts are first
+                    user.posts.toReversed().map((post: PostProps) => (
                         <PostStyled key = {post.id}>
                             <PostPreview post={post} />
                         </PostStyled>
