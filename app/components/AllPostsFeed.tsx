@@ -9,27 +9,54 @@ import { lowercaseText, removeLeadingHash, trimText } from "@/lib/postText";
 export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
     const [search, setSearch] = useState("");
     const [selectedTag, setSelectedTag] = useState("");
-    const tags = ["nintendo", "steam"];
+    const tagCounts: { name: string; count: number }[] = [];
     const visiblePosts: PostProps[] = [];
     const term = removeLeadingHash(lowercaseText(trimText(search)));
 
     for (const post of posts) {
         let matchesTag = selectedTag === "";
         let searchText = lowercaseText(post.title + " " + post.content);
+        const countedTags: string[] = [];
 
         for (const tag of post.tags) {
-            const name = lowercaseText(tag);
+            const name = removeLeadingHash(lowercaseText(trimText(tag)));
             searchText += " " + name;
+
             if (name === selectedTag) {
                 matchesTag = true;
             }
-            if (tags.findIndex((knownTag) => knownTag === name) === -1) {
-                tags.push(name);
+
+            if (name !== "" && countedTags.findIndex((counted) => counted === name) === -1) {
+                countedTags.push(name);
+
+                const index = tagCounts.findIndex((item) => item.name === name);
+                if (index === -1) {
+                    tagCounts.push({ name, count: 1 });
+                } else {
+                    tagCounts[index].count += 1;
+                }
             }
         }
+
         if (matchesTag && searchText.includes(term)) {
             visiblePosts.push(post);
         }
+    }
+
+    const mostUsedTags: string[] = [];
+    const maxTags = 5;
+
+    for (let rank = 0; rank < maxTags && rank < tagCounts.length; rank = rank + 1) {
+        let topTag = tagCounts[0];
+
+        for (const item of tagCounts) {
+            if (item.count > topTag.count) {
+                topTag = item;
+            }
+        }
+
+        mostUsedTags.push(topTag.name);
+        topTag.count = 0;
     }
 
     return (
@@ -48,7 +75,10 @@ export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
             </div>
 
             <div className={styles.tagBar}>
-                {tags.map((tag) => (
+                <span className={styles.tagBarLabel}>
+                    Most used tags:{mostUsedTags.length === 0 ? " None yet." : ""}
+                </span>
+                {mostUsedTags.map((tag) => (
                     <button
                         key={tag}
                         type="button"
