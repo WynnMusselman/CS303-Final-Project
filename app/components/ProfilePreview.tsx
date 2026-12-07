@@ -57,11 +57,19 @@ const TagsContainer = styled.ul`
     
     padding-left: 0;
     list-style: none;
-    height: 20vh;
+    height: 15vh;
 `
 
 const TagsStyled = styled.li`
-    margin: 1%;
+    margin: 0.5%;
+`
+
+// posts
+const PostsStyled = styled.div`
+    display: flex;
+    flex-flow: row wrap;
+    margin: 2%;
+    width: 33vw;
 `
 
 export default function ProfilePage({ user }: { user: ProfileProps }){
@@ -100,9 +108,9 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
             <div>
                 {
                     user.posts.map((post: PostProps) => (
-                        <div key = {post.id}>
+                        <PostsStyled key = {post.id}>
                             <PostPreview post={post} />
-                        </div>
+                        </PostsStyled>
                     ))
                 }
             </div>
