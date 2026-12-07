@@ -1,3 +1,6 @@
+//file created by wynn
+//I also referenced createNewPost.ts created by Jess since they are similar
+
 "use server"
 
 

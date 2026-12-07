@@ -1,3 +1,5 @@
+//file created by wynn
+
 //a dynamic user profile
 import ProfilePreview from "@/app/components/ProfilePreview";
 import {getUser} from "@/lib/users";

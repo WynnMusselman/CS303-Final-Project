@@ -1,3 +1,5 @@
+//created by wynn
+
 import {PostProps} from "@/app/types/PostProps";
 
 export type ProfileProps = {

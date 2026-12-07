@@ -1,5 +1,7 @@
-//i used this tutorial: https://www.geeksforgeeks.org/nextjs/how-to-integrate-mongodb-in-next-js/
+//file created by wynn
 
+//i used this tutorial: https://www.geeksforgeeks.org/nextjs/how-to-integrate-mongodb-in-next-js/
+//i also referenced posts.ts created by jess!
 import getCollection, { PROFILES_COLLECTION } from "@/db";
 import type { ProfileProps } from "@/app/types/ProfileProps";
 import {PostProps} from "@/app/types/PostProps";

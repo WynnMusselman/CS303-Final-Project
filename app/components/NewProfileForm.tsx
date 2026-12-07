@@ -1,52 +1,77 @@
+// component created by Wynn
+
 "use client"
 
 import {useState} from "react";
 import {PostProps} from "@/app/types/PostProps";
 import styled from "styled-components";
 import createNewProfile from "@/lib/createNewProfile";
+import {
+    BioStyled, ImgStyled,
+    InfoContainer,
+    PicContainer,
+    TwoColStyled,
+    UsernameStyled
+} from "@/app/components/styles/ProfileStyles";
 
+
+//title
+const PageTitle = styled.h2`
+    font: calc(3px + 3vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
+    text-align: center;
+    margin: 2%;
+`
 
 // form styling
 const FormStyled = styled.form`
     display: flex;
     flex-direction: column;
-    width: 80%;
-    margin: 3% auto;
     
+    width: 80%;
+    margin: 2% auto;
+
+    border: 5px outset #7392de;
+    border-radius: 20px;
+    background-color: #e3ecf3;
+
+    padding: 3%;
 `
 
 const InputContainer = styled.div`
     margin: 2%;
+    display: flex;
+    flex-direction: column;
 `
 
+const LabelStyled = styled.label`
+    font: calc(4px + 1.2vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
+    letter-spacing: 1px; //font made text too squished and hard to read, this increase space b/w text
+    margin: 1%;
+`
+
+
 const InputStyled = styled.input`
-    background-color: #FFDADA;
+    font: calc(2px + 1.2vw) Monospace, "Arial Narrow", sans-serif;
+
+    border: dotted 4px #FFCB56;
+    background-color: #FFEDB9;
+
+    &::placeholder {
+        color: #535985;
+    }
 `
 
 const TextAreaStyled = styled.textarea`
-    max-width: 80vw;
-`
+    resize: vertical; // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/resize - can only be resized vertically, not horizontally
 
-// profile preview styling
-const TwoColLayout = styled.div`
-    display: flex;
-    flex-direction: row;
-    margin: 3%;
-    width: 100%;
-`;
+    border: dotted 4px #FFCB56;
+    background-color: #FFEDB9;
 
-const TextCol = styled.div`
-    width: 60%;
-`;
-
-const ImgCol = styled.div`
-    width: 40%;
-    //max-width: 40vw;
-`;
-
-const ImgStyled = styled.img`
-    max-width: 40vw;
-    border-radius: 20px;
+    font: calc(2px + 1.2vw) Monospace, "Arial Narrow", sans-serif;
+    
+    &::placeholder {
+        color: #535985;
+    }
 `
 
 export default function NewProfileForm() {
@@ -66,6 +91,10 @@ export default function NewProfileForm() {
     return (
 
         <>
+            <title>Create Profile</title>
+
+            <PageTitle>Create Profile</PageTitle>
+
             {/*form*/}
             <FormStyled onSubmit = {(e) => {
                 e.preventDefault();
@@ -79,34 +108,34 @@ export default function NewProfileForm() {
 
                 {/*input username*/}
                 <InputContainer>
-                    <label htmlFor="username">Enter a <strong>unique</strong> username: </label>
+                    <LabelStyled htmlFor="username">Enter a <strong>unique</strong> username: </LabelStyled>
                     <InputStyled
                         type="text"
                         name="username"
                         value = {username}
-                        placeholder = "HappyCat67"
+                        placeholder = "username here"
                         onChange = {(e) => setUsername(e.target.value)}
                     />
                 </InputContainer>
 
                 {/* image address of a photo */}
                 <InputContainer>
-                    <label htmlFor="picture">Enter an image address: </label>
+                    <LabelStyled htmlFor="picture">Enter an image address: </LabelStyled>
                     <InputStyled
                         type="text"
                         name="picture"
                         value = {picture}
-                        placeholder = "https://media.tenor.com/lfDATg4Bhc0AAAAM/happy-cat.gif"
+                        placeholder = "image address here"
                         onChange = {(e) => setPicture(e.target.value)}
                     />
                 </InputContainer>
 
                 <InputContainer>
-                    <label htmlFor="bio">Enter bio: </label>
+                    <LabelStyled htmlFor="bio">Enter bio: </LabelStyled>
                     <TextAreaStyled
                         name = "bio"
                         value = {bio}
-                        placeholder = "Enter a bio (optional)"
+                        placeholder = "bio here (optional)"
                         onChange = {(e) => setBio(e.target.value)}
                     ></TextAreaStyled>
                 </InputContainer>
@@ -117,36 +146,36 @@ export default function NewProfileForm() {
 
 
             {/*profile*/}
-            <TwoColLayout>
-                <TextCol>
+            <TwoColStyled>
+                <InfoContainer>
                     {
                         (username!=="" ?
-                                <h2>{username}'s profile</h2>
+                                <UsernameStyled>{username}'s profile</UsernameStyled>
                                 :
-                                <h2>Your Username</h2>
+                                <UsernameStyled>Your Username</UsernameStyled>
                         )
                     }
 
                     {
                         (bio !== "" ?
-                            <p>{bio}</p>
+                            <BioStyled>{bio}</BioStyled>
                                 :
-                            <p>Welcome to your profile</p>
+                            <BioStyled>Welcome to your profile</BioStyled>
                         )
                     }
-                </TextCol>
+                </InfoContainer>
 
-                <ImgCol>
+                <PicContainer>
                     {
                         (picture!=="" ?
                             <ImgStyled src = {picture} alt = {`${username}'s profile picture`} />
                                 :
-                            <ImgStyled src = "https://mavsocial.com/wp-content/uploads/2020/05/freelance-social-media-manager-cat-typing-gif.gif" alt = "cat vigourously typing on a laptop" />
+                            <ImgStyled src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXw_APVWoHQ98L5imZ1Rk3r0j3Y-RDmxerOp0mdJIbbsBKCCVoennkogU&s=10" alt = "cat sticking out tongue" />
                         )
                     }
-                </ImgCol>
+                </PicContainer>
 
-            </TwoColLayout>
+            </TwoColStyled>
         </>
 
 
