@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styled from "styled-components";
+import { auth } from "@/auth";
 
 //Different nav bars for when the user is signed in and for when they are not signed in
 //When the user is not signed in then the page will display --> Main Feed/Home, Login
@@ -69,7 +70,7 @@ export default function Nav(){
                         <>
                             <StyledLi><Link href="/Welcome">Welcome</Link></StyledLi>
                             <StyledLi><Link href = "/">Home</Link></StyledLi>
-                            <StyledLi><Link href = "/Profile">Profile</Link></StyledLi>
+                            <StyledLi><StyledLink href = "/Profile">Profile</StyledLink></StyledLi>
                         </>
                     )
                 }
