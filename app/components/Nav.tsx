@@ -7,6 +7,10 @@ import { auth } from "@/auth";
 //When the user is signed in then the page will display --> Main Feed/Home, Profile
 //Home --> main feed where user can search posts and see feed of posts
 
+//I referenced GitHub + Auth.js documentation for the logic of when the user is logged in or not and that is why
+//I imported { auth } from "@/auth"
+//https://authjs.dev/getting-started/session-management/get-session
+
 const StyledNav = styled.div`
     width: 10%;
     background-color: #e7faff;
@@ -53,13 +57,13 @@ const StyledLink = styled(Link)`
 
 
 
-export default function Nav(){
-    const userLoggedIn = false;
+export default async function Nav(){
+    const session = await auth();
 
     return(
         <StyledNav>
             <StyledUl>
-                {!userLoggedIn ? (
+                {!session?.user ? (
                     <>
                         <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>
                         <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>
