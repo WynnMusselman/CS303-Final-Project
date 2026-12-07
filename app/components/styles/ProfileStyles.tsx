@@ -66,7 +66,7 @@ export const BioStyled = styled.p`
 export const TagsContainer = styled.ul`
     display: flex;
     //flex-flow tutorial: https://www.w3schools.com/cssref/css3_pr_flex-flow.php
-    flex-flow: column wrap;
+    flex-flow: column wrap-reverse; //posts will display newest first
     align-content: flex-start;
 
     border: solid 2px #FFDADA;

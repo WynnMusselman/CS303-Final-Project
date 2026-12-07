@@ -74,6 +74,25 @@ const TextAreaStyled = styled.textarea`
     }
 `
 
+const ButtonStyled = styled.button`
+    font: calc(2px + 2vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
+    padding: 1%;
+    margin: 1%;
+    width: 20%;
+    background-color: #FFDADA;
+    border: 3px outset #eca6a6;
+    border-radius: 20px;
+
+    //https://www.w3schools.com/cssref/css3_pr_align-self.php
+    //align self if used for a singular element in a flexbox
+    align-self: center;
+
+    &:hover {
+        background-color: #fac9c9;
+        border-color: #df8d8d;
+    }
+`
+
 export default function NewProfileForm() {
     const [username, setUsername] = useState("");
     const [picture, setPicture] = useState("");
@@ -141,7 +160,7 @@ export default function NewProfileForm() {
                 </InputContainer>
 
                 {/*submit button*/}
-                <button type="submit" value="Submit">Submit</button>
+                <ButtonStyled type="submit" value="Submit">Submit</ButtonStyled>
             </FormStyled>
 
 
