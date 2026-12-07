@@ -1,10 +1,10 @@
 import NewPostForm from "@/app/components/NewPostForm";
-import styles from "@/app/posts.module.css";
+import { StyledCreatePostScreen } from "@/app/components/styles/PostScreens";
 
 export default function CreatePostsPage() {
     return (
-        <main className={styles.screen + " " + styles.composer}>
+        <StyledCreatePostScreen>
             <NewPostForm />
-        </main>
+        </StyledCreatePostScreen>
     );
 }

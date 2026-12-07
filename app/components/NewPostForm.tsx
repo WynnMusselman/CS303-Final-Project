@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import createNewPost from "@/lib/createNewPost";
-import styles from "@/app/posts.module.css";
 
 export default function NewPostForm() {
     const [title, setTitle] = useState("");
@@ -44,9 +43,9 @@ export default function NewPostForm() {
             }}
             aria-label="Create post"
         >
-            <div className={styles.formPanel}>
+            <div className="formPanel">
                 <input
-                    className={styles.field + " " + styles.titleField}
+                    className="field titleField"
                     aria-label="Title"
                     placeholder="Title:"
                     value={title}
@@ -54,7 +53,7 @@ export default function NewPostForm() {
                     required
                 />
                 <textarea
-                    className={styles.field + " " + styles.contentField}
+                    className="field contentField"
                     aria-label="Content"
                     placeholder="Enter Content:"
                     value={content}
@@ -62,7 +61,7 @@ export default function NewPostForm() {
                     required
                 />
                 <input
-                    className={styles.field}
+                    className="field"
                     aria-label="Tags"
                     aria-describedby="post-tag-hint"
                     placeholder="Tags: e.g. #nintendo"
@@ -73,18 +72,14 @@ export default function NewPostForm() {
                     Optional. Start each tag with # and separate tags with one space.
                     Use lowercase letters, numbers, hyphens, or underscores.
                 </p>
-                {message && <p className={styles.formError} role="alert">{message}</p>}
+                {message && <p className="formError" role="alert">{message}</p>}
             </div>
 
-            <div className={styles.formActions}>
-                <button
-                    type="submit"
-                    className={styles.button + " " + styles.submitButton}
-                    disabled={isSubmitting}
-                >
+            <div className="formActions">
+                <button type="submit" className="button submitButton" disabled={isSubmitting}>
                     {isSubmitting ? "Posting…" : "Make Post"}
                 </button>
-                <Link className={styles.button + " " + styles.profileLink} href="/Profile">
+                <Link className="button profileLink" href="/Profile">
                     Profile
                 </Link>
 

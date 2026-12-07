@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import type { PostProps } from "@/app/types/PostProps";
-import styles from "@/app/posts.module.css";
+import { StyledPostViewScreen } from "@/app/components/styles/PostScreens";
 
 export default function PostDetails({ posts }: { posts: PostProps[] }) {
     const { id } = useParams();
@@ -13,14 +13,14 @@ export default function PostDetails({ posts }: { posts: PostProps[] }) {
     );
 
     return (
-        <main className={styles.screen}>
-            <Link className={styles.button} href="/">Back to Feed</Link>
+        <StyledPostViewScreen>
+            <Link className="button" href="/">Back to Feed</Link>
 
             {post ? (
-                <article className={styles.detail}>
+                <article className="detail">
                     <h1>{post.title}</h1>
                     <p>By {post.username}</p>
-                    <p className={styles.postContent}>{post.content}</p>
+                    <p className="postContent">{post.content}</p>
                     {post.tags.length > 0 && (
                         <p>
                             {post.tags.map((tag, index) => (
@@ -33,6 +33,6 @@ export default function PostDetails({ posts }: { posts: PostProps[] }) {
             ) : (
                 <h1>Post not found</h1>
             )}
-        </main>
+        </StyledPostViewScreen>
     );
 }
