@@ -1,3 +1,6 @@
+// File added by Jess
+
+// Shared text helpers for post previews, tag validation, and case-insensitive search.
 const uppercaseLetters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 const lowercaseLetters = "abcdefghijklmnopqrstuvwxyz";
 const spaces = " \t\n\r\f\v\u00a0";

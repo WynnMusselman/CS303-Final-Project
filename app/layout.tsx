@@ -20,6 +20,7 @@ const StyledContainer = styled.div`
     }
 `;
 
+// Let the main content fill the available space and shrink as the window narrows.
 const StyledMain = styled.main`
     flex: 1;
     min-width: 0;

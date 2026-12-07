@@ -1,3 +1,5 @@
+// Feed search, tag filtering, and card layout implemented by Jess.
+
 "use client";
 
 import { useState } from "react";
@@ -15,6 +17,7 @@ const StyledPostGrid = styled.ul`
     list-style: none;
 `;
 
+// Show three cards per row, two at 1000px or below, and one at 500px or below.
 const StyledPostItem = styled.li`
     display: flex;
     min-width: 0;
@@ -36,6 +39,7 @@ export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
     const visiblePosts: PostProps[] = [];
     const term = removeLeadingHash(lowercaseText(trimText(search)));
 
+    // Search titles, content, and tags. Count each tag once per post.
     for (const post of posts) {
         let matchesTag = selectedTag === "";
         let searchText = lowercaseText(post.title + " " + post.content);
@@ -69,6 +73,7 @@ export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
     const mostUsedTags: string[] = [];
     const maxTags = 5;
 
+    // Pick up to five tags in order of how many posts use them.
     for (let rank = 0; rank < maxTags && rank < tagCounts.length; rank = rank + 1) {
         let topTag = tagCounts[0];
 

@@ -1,3 +1,5 @@
+// Post creation form implemented by Jess.
+
 "use client";
 
 import { useState } from "react";
@@ -12,6 +14,7 @@ export default function NewPostForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [savedId, setSavedId] = useState("");
 
+    // Prevent another submission while the current post is being saved.
     function submitPost() {
         if (isSubmitting) return;
 
@@ -26,6 +29,7 @@ export default function NewPostForm() {
                     return;
                 }
 
+                // Use the returned ID for the success link, then clear the form.
                 setSavedId(result.id);
                 setTitle("");
                 setContent("");
@@ -79,7 +83,7 @@ export default function NewPostForm() {
                 <button type="submit" className="button submitButton" disabled={isSubmitting}>
                     {isSubmitting ? "Posting…" : "Make Post"}
                 </button>
-                <Link className="button profileLink" href="/Profile">
+                <Link className="button profileLink" href="/CreateProfile">
                     Profile
                 </Link>
 

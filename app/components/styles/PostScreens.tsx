@@ -1,7 +1,10 @@
+// File added by Jess
+
 import styled from "styled-components";
 
 const displayFont = '"Mouse Memoirs", "Arial Narrow", sans-serif';
 
+// Share the base layout and button styles across the three post pages.
 const StyledPostScreen = styled.main`
     box-sizing: border-box;
     min-height: 100vh;

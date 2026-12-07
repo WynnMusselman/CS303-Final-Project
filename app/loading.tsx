@@ -1,3 +1,5 @@
+// File added by Jess
+// Show a loading message while the post page waits for its data.
 export default function Loading(){
-    return <p>Loading posts...</p>;
+    return <p>Loading ...</p>;
 }

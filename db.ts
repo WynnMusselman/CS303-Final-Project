@@ -41,6 +41,7 @@ const DB_NAME = "gameSocial";
 export const POSTS_COLLECTION = "posts";
 export const PROFILES_COLLECTION = "users";
 
+// Connect the shared MongoDB client and return the requested collection in gameSocial.
 export default async function getCollection(name: string): Promise<Collection> {
     if (!client) {
         const url = process.env.MONGO_URL;
