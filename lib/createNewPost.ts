@@ -1,3 +1,5 @@
+// File added by Jess
+
 "use server";
 
 import getCollection, { POSTS_COLLECTION } from "@/db";
@@ -15,6 +17,7 @@ export default async function createNewPost(title: string, content: string, tag:
         return { error: "Enter a title and content." };
     }
 
+    // Require one space between tags and reject spaces at either end.
     if (tag.startsWith(" ") || tag.endsWith(" ") || tag.includes("  ")) {
         return { error: "Use exactly one space between tags, with no spaces at the start or end." };
     }
@@ -23,6 +26,7 @@ export default async function createNewPost(title: string, content: string, tag:
     const allowed = "abcdefghijklmnopqrstuvwxyz0123456789-_";
     let token = "";
 
+    // Add a trailing space so the loop processes the final tag too.
     for (const character of tag + " ") {
         if (character !== " ") {
             token += character;

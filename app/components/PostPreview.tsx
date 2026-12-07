@@ -1,3 +1,5 @@
+// Card styling and preview logic by Jess.
+
 import Link from "next/link";
 import styled from "styled-components";
 import type { PostProps } from "@/app/types/PostProps";
@@ -71,6 +73,7 @@ const StyledCounts = styled.p`
     font-size: 14px;
 `;
 
+// Shorten large reaction counts to K, M, or B with up to one decimal place.
 function formatCount(count: number): string {
     if (count >= 1000000000) {
         const shortened = (count - (count % 100000000)) / 1000000000;
@@ -94,6 +97,7 @@ export default function PostPreview({
     post: PostProps;
     selectedTag?: string;
 }) {
+    // Use the first 140 characters and add an ellipsis when the post is longer.
     const preview = post.content.length > 140
         ? copyText(post.content, 0, 140) + "…"
         : post.content;

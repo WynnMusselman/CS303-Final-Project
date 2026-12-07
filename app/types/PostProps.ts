@@ -1,4 +1,6 @@
+// Shared post type defined by Jess.
 
+// Define the post fields used by the feed, detail page, and user profiles.
 export type PostProps = {
     id: string | number;
     legacyId?: number;

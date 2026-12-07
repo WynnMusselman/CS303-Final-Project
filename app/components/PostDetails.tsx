@@ -1,3 +1,5 @@
+// File added by Jess
+
 "use client";
 
 import Link from "next/link";
@@ -7,6 +9,7 @@ import { StyledPostViewScreen } from "@/app/components/styles/PostScreens";
 
 export default function PostDetails({ posts }: { posts: PostProps[] }) {
     const { id } = useParams();
+    // Match the URL ID against the MongoDB ID or the old numeric ID used by earlier posts.
     const post = posts.find((item) =>
         item.id === id ||
         (item.legacyId !== undefined && `${item.legacyId}` === id)
