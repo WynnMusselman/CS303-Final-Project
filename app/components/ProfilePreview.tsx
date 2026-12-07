@@ -11,20 +11,20 @@ import PostPreview from "@/app/components/PostPreview";
 const TwoColStyled = styled.div`
     display: flex;
     flex-direction: row;
-    width: 100%;
+    width: 90%;
     text-align: center;
     margin: 3%;
 `;
 
 const H3Styled = styled.h3`
     margin-top: 2%;
-    font: calc(2px + 1.5vw);
+    font: calc(2px + 1.5vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
 `
 
 // profile pic styling
 const PicContainer = styled.div`
     width: 30%;
-    margin: 3%;
+    margin: auto 3%;
 `;
 
 const ImgStyled = styled.img `
@@ -44,6 +44,17 @@ const UsernameStyled = styled.h2`
     border: solid 2px #FFDADA;
     background-color: #FFDADA;
     height: 8vh;
+    font: calc(2px + 2vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
+    padding: 1%;
+`;
+
+// bio styling
+const BioStyled = styled.p`
+    border: solid 2px #FFDADA;
+    background-color: #FFDADA;
+    height: 10vh;
+    font: calc(2px + 1.2vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
+    padding: 1%;
 `;
 
 // tags styling
@@ -51,31 +62,42 @@ const TagsContainer = styled.ul`
     display: flex;
     //flex-flow tutorial: https://www.w3schools.com/cssref/css3_pr_flex-flow.php
     flex-flow: column wrap;
+    align-content: flex-start;
 
     border: solid 2px #FFDADA;
     background-color: #FFDADA;
     
     padding-left: 0;
     list-style: none;
-    height: 15vh;
+    height: 17vh;
 `
 
 const TagsStyled = styled.li`
-    margin: 0.5%;
+    padding: 0.5% 4% 0.5% 0.5%;
+    font: calc(2px + 1.3vw) "Mouse Memoirs", "Arial Narrow", sans-serif;
 `
 
 // posts
-const PostsStyled = styled.div`
+const  PostsStyled = styled.div`
     display: flex;
     flex-flow: row wrap;
+    
+    margin: auto;
+    text-align: center;
+    justify-content: center;
+`
+
+// an individual post
+const PostStyled = styled.div`
     margin: 2%;
-    width: 33vw;
+    width: 25vw;
 `
 
 export default function ProfilePage({ user }: { user: ProfileProps }){
 
     return(
         <>
+            {}
             {/* username and photo */}
             <TwoColStyled>
 
@@ -89,6 +111,10 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
                     {/*username*/}
                     <H3Styled>Username</H3Styled>
                     <UsernameStyled>{user.username}</UsernameStyled>
+
+                    {/*bio*/}
+                    <H3Styled>Bio</H3Styled>
+                    <BioStyled>{user.bio}</BioStyled>
 
                     {/* followed tags */}
                     <H3Styled>Liked Tags</H3Styled>
@@ -105,15 +131,15 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
             </TwoColStyled>
 
             {/* user's posts */}
-            <div>
+            <PostsStyled>
                 {
                     user.posts.map((post: PostProps) => (
-                        <PostsStyled key = {post.id}>
+                        <PostStyled key = {post.id}>
                             <PostPreview post={post} />
-                        </PostsStyled>
+                        </PostStyled>
                     ))
                 }
-            </div>
+            </PostsStyled>
         </>
     )
 }

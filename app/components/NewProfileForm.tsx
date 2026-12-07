@@ -3,6 +3,21 @@
 import {useState} from "react";
 import {PostProps} from "@/app/types/PostProps";
 import styled from "styled-components";
+import createNewProfile from "@/lib/createNewProfile";
+
+
+// form styling
+const FormStyled = styled.form`
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    margin: 3% auto;
+    
+`
+
+const InputStyled = styled.input`
+    background-color: #FFDADA;
+`
 
 const TwoColLayout = styled.div`
     display: flex;
@@ -26,12 +41,27 @@ const ImgStyled = styled.img`
 `
 
 export default function NewProfileForm() {
-    const [username, setUsername] = useState("");
-    const [picture, setPicture] = useState("");
+    const [username, setUsername] = useState("HappyCat67");
+    const [picture, setPicture] = useState("https://media.tenor.com/lfDATg4Bhc0AAAAM/happy-cat.gif");
+    const [bio, setBio] = useState("");
+
+    function submitProfile(){
+        createNewProfile(username, picture, bio).then((result) => {
+            if (result.error !== undefined) {
+                console.log(result.error)
+                return;
+            }
+        }).catch(() => ("Could not save your profile. Try again."))
+    }
 
     return (
+
         <>
-            <form>
+            {/*form*/}
+            <FormStyled onSubmit = {(e) => {
+                e.preventDefault();
+                submitProfile();
+            }}>
                 {/*
                     i referenced the react docs for this feature
                     https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable
@@ -39,8 +69,8 @@ export default function NewProfileForm() {
 
 
                 {/*input username*/}
-                <label htmlFor="username">Enter a unique username: </label>
-                <input
+                <label htmlFor="username">Enter a <strong>unique</strong> username: </label>
+                <InputStyled
                     type="text"
                     name="username"
                     value = {username}
@@ -50,7 +80,7 @@ export default function NewProfileForm() {
 
                 {/* image address of a photo */}
                 <label htmlFor="picture">Enter an image address: </label>
-                <input
+                <InputStyled
                     type="text"
                     name="picture"
                     value = {picture}
@@ -60,8 +90,10 @@ export default function NewProfileForm() {
 
                 {/*submit button*/}
                 <button type="submit" value="Submit">Submit</button>
-            </form>
+            </FormStyled>
 
+
+            {/*profile*/}
             <TwoColLayout>
                 <TextCol>
                     <h2>{username}'s profile</h2>

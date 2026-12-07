@@ -18,6 +18,7 @@ export async function getUser(username: string): Promise<ProfileProps | null> {
     return {
         username: user.username,
         picture: user.picture,
+        bio: user.bio,
         posts: user.posts,
         liked_tags: user.liked_tags,
     };
