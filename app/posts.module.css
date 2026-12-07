@@ -112,12 +112,19 @@
     padding: 0.75rem 1.25rem;
 }
 
+.tagBarLabel {
+    font-family: "Mouse Memoirs", "Arial Narrow", sans-serif;
+    font-size: 1.6rem;
+}
+
 .tagBar button {
+    max-width: 100%;
     padding: 0;
     border: 0;
     background: transparent;
     color: inherit;
     font-size: 1.6rem;
+    overflow-wrap: anywhere;
     cursor: pointer;
 }
 
