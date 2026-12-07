@@ -3,6 +3,7 @@ import Header from "@/app/components/Header";
 import Nav from "@/app/components/Nav";
 import styled from "styled-components";
 import GlobalStyles from "@/app/components/styles/GlobalStyles";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Create Next App",

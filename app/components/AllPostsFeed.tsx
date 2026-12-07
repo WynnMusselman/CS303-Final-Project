@@ -3,8 +3,31 @@
 import { useState } from "react";
 import type { PostProps } from "@/app/types/PostProps";
 import PostPreview from "@/app/components/PostPreview";
-import styles from "@/app/posts.module.css";
 import { lowercaseText, removeLeadingHash, trimText } from "@/lib/postText";
+import styled from "styled-components";
+
+const StyledPostGrid = styled.ul`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+`;
+
+const StyledPostItem = styled.li`
+    display: flex;
+    min-width: 0;
+    width: calc((100% - 64px) / 3);
+
+    @media screen and (max-width: 1000px) {
+        width: calc((100% - 32px) / 2);
+    }
+
+    @media screen and (max-width: 500px) {
+        width: 100%;
+    }
+`;
 
 export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
     const [search, setSearch] = useState("");
@@ -61,9 +84,9 @@ export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
 
     return (
         <>
-            <div className={styles.searchRow}>
+            <div className="searchRow">
                 <label htmlFor="post-search">Find Games</label>
-                <div className={styles.searchBox}>
+                <div className="searchBox">
                     <input
                         id="post-search"
                         type="search"
@@ -74,8 +97,8 @@ export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
                 </div>
             </div>
 
-            <div className={styles.tagBar}>
-                <span className={styles.tagBarLabel}>
+            <div className="tagBar">
+                <span className="tagBarLabel">
                     Most used tags:{mostUsedTags.length === 0 ? " None yet." : ""}
                 </span>
                 {mostUsedTags.map((tag) => (
@@ -93,11 +116,13 @@ export default function AllPostsFeed({ posts }: { posts: PostProps[] }) {
             {visiblePosts.length === 0 ? (
                 <p>{posts.length === 0 ? "No posts yet." : "No posts match your search."}</p>
             ) : (
-                <ul className={styles.postGrid}>
+                <StyledPostGrid>
                     {visiblePosts.map((post) => (
-                        <li key={post.id}><PostPreview post={post} /></li>
+                        <StyledPostItem key={post.id}>
+                            <PostPreview post={post} selectedTag={selectedTag} />
+                        </StyledPostItem>
                     ))}
-                </ul>
+                </StyledPostGrid>
             )}
         </>
     );
