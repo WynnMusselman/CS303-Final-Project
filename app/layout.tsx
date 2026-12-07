@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 //I created a styled component with display: flex here because I wanted to ensure my nav bar is to the side of the main content
-//Jess: I changed here a little to make sure the create-post and post-view page still occupy the entire page.
+//I changed here a little to make sure the create-post and post-view page still occupy the entire page.
 const StyledContainer = styled.div`
     display: flex;
-    
-    @media screen and (max-width: : 1000px) {
+
+    @media screen and (max-width: 1000px) {
         flex-direction: column;
     }
 `;
