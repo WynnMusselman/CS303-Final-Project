@@ -1,6 +1,4 @@
-import Link from "next/link";
-import styled from "styled-components";
-import { auth } from "@/auth";
+//Worked on by Kelly Chen
 
 //Different nav bars for when the user is signed in and for when they are not signed in
 //When the user is not signed in then the page will display --> Main Feed/Home, Login
@@ -8,8 +6,12 @@ import { auth } from "@/auth";
 //Home --> main feed where user can search posts and see feed of posts
 
 //I referenced GitHub + Auth.js documentation for the logic of when the user is logged in or not and that is why
-//I imported { auth } from "@/auth"
+//I imported { auth } from "@/auth" because I need to be able to determine if the user has an existing session / is logged in
 //https://authjs.dev/getting-started/session-management/get-session
+
+import Link from "next/link";
+import styled from "styled-components";
+import { auth } from "@/auth";
 
 const StyledNav = styled.div`
     width: 10%;

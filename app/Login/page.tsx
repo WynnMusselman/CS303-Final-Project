@@ -1,17 +1,4 @@
-//import getCollection, { PROFILES_COLLECTION } from "@/db";
-
-//export default function login(){
-//   return(
-//        <>
-//            <form>
-//                <label htmlFor = "username">Username</label>
-//                <input name = "username" type = "text"></input>
-//            </form>
-//        </>
-//    )
-//}
-
-
+//Worked on by Kelly Chen
 //I approached the user login page by reading and understanding the documentation
 //from Auth.js --> https://authjs.dev/getting-started/session-management/login
 
@@ -88,7 +75,6 @@ export function SignIn() {
 
 
 //From the Auth.js documentation, I adapted the functions SignIn and I call this functions in Login()
-
 export default async function Login() {
     return <SignIn />
 }

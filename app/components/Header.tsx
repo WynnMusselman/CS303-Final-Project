@@ -1,3 +1,5 @@
+//Worked on by Kelly Chen
+
 import styled from "styled-components";
 import Image from "next/image"; //I learned how to add images in Next.JS from https://www.geeksforgeeks.org/reactjs/how-to-import-image-in-next-js/
 import videoImg from '../images/videogame.png'
