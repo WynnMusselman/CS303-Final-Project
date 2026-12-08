@@ -12,5 +12,11 @@ export default async function PostPage() {
     const viewerId = session?.user?.id;
     const posts = await getAllPosts(viewerId);
 
-    return <PostDetails posts={posts} canVote={!!viewerId} />;
+    return (
+        <>
+            <title>Post | WeGame</title>
+            <PostDetails posts={posts} canVote={!!viewerId}/>
+        </>
+    )
+}
 }
