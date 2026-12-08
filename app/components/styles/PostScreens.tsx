@@ -33,6 +33,15 @@ const StyledPostScreen = styled.main`
         opacity: 0.65;
         cursor: wait;
     }
+    
+    .detail p{
+        margin-top: 12px;
+    }
+    
+    .detail .button{
+        margin-top: 12px;
+        margin-right: 12px;
+    }
 `;
 
 export const StyledHomeScreen = styled(StyledPostScreen)`
