@@ -3,24 +3,32 @@
 //a dynamic user profile
 import ProfilePreview from "@/app/components/ProfilePreview";
 import {getUser} from "@/lib/users";
+import {auth} from "@/auth";
+import {getAllPosts} from "@/lib/posts";
 
-export default async function userProfile({params}: { params: Promise<{ username: string }>; }){
+export const dynamic = "force-dynamic";
 
-    const { username } = await params;
-    const user = await getUser(username);
+export default async function userProfile(){
 
-    //if no profile with that username exists
-    if(!user) {
-        console.log("No user found");
-        return null;
-    }
+    const session = await auth();
+    const username = session?.user?.username;
+
+    // const { username } = await params;
+    // const user = await getUser(username);
+    //
+    // //if no profile with that username exists
+    // if(!user) {
+    //     console.log("No user found");
+    //     return null;
+    // }
+
 
     return (
         <>
             <title>My Profile | Game Finder</title>
 
             {/* return the full profile */}
-            <ProfilePreview user = {user} />
+            <ProfilePreview user = {username} />
         </>
     )
 }
