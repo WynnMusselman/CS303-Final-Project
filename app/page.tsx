@@ -15,9 +15,6 @@ export default async function Home() {
         <StyledHomeScreen>
             <header className="feedHeader">
                 <h1>Game Finder</h1>
-                <Link className="button createLink" href="/createPosts">
-                    Create Post
-                </Link>
             </header>
             <AllPostsFeed posts={posts} />
         </StyledHomeScreen>
