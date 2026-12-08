@@ -12,6 +12,7 @@
 import Link from "next/link";
 import styled from "styled-components";
 import { auth } from "@/auth";
+import {getUserFromGitHub} from "@/lib/users";
 
 const StyledNav = styled.div`
     width: 10%;
@@ -61,6 +62,25 @@ const StyledLink = styled(Link)`
 
 export default async function Nav(){
     const session = await auth();
+    const user = session?.user;
+
+    // if(!user) {
+    //     console.log("No user found");
+    //     return null;
+    // }
+
+    let username = null;
+
+    if(user && typeof user.id === "string"){
+        const profile = await getUserFromGitHub(user?.id)
+
+        if(profile){
+            username = profile.username;
+        }
+    }
+
+
+
 
     return(
         <StyledNav>
@@ -76,7 +96,7 @@ export default async function Nav(){
                         <>
                             <StyledLi><Link href="/Welcome">Welcome</Link></StyledLi>
                             <StyledLi><Link href = "/">Home</Link></StyledLi>
-                            <StyledLi><StyledLink href = "/Profile">Profile</StyledLink></StyledLi>
+                            <StyledLi><StyledLink href = {`/Profile/${username}`}>Profile</StyledLink></StyledLi>
                             <StyledLi><StyledLink href = "/CreatePosts">Create Post</StyledLink></StyledLi>
                         </>
                 }
