@@ -2,8 +2,8 @@
 
 "use server";
 
-import { ObjectId } from "mongodb";
-import getCollection, { client, POSTS_COLLECTION } from "@/db";
+import getCollection, { POSTS_COLLECTION } from "@/db";
+import { getPostAuthorUsername } from "@/lib/posts";
 import { removeLeadingHash, trimText } from "@/lib/postText";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
@@ -59,28 +59,15 @@ export default async function createNewPost(title: string, content: string, tag:
         }
     }
 
-    // Lookup for the signed-in user's linked GitHub account.
-    const account = await client.db().collection("accounts").findOne(
-        { provider: "github", userId: new ObjectId(userId) },
-        { projection: { providerAccountId: 1 } }
-    );
-
-    const githubAccountId = account?.providerAccountId;
-    if (typeof githubAccountId !== "string" || !githubAccountId) {
-        return { error: "Could not find your linked GitHub account." };
-    }
-
-    const response = await fetch("https://api.github.com/user/" + githubAccountId);
-    const profile = response.ok ? await response.json() : null;
-    const githubUsername = profile?.login;
-
-    if (typeof githubUsername !== "string" || !githubUsername) {
-        return { error: "Could not look up your GitHub username. Try again." };
+    // Use the profile name for the author and the session ID for ownership.
+    const username = await getPostAuthorUsername(userId);
+    if (!username) {
+        redirect("/CreateProfile");
     }
 
     const posts = await getCollection(POSTS_COLLECTION);
     const result = await posts.insertOne({
-        username: githubUsername,
+        username,
         userId,
         title: cleanTitle,
         content: cleanContent,

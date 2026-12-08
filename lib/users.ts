@@ -4,7 +4,6 @@
 //i also referenced posts.ts created by jess!
 import getCollection, { PROFILES_COLLECTION } from "@/db";
 import type { ProfileProps } from "@/app/types/ProfileProps";
-import {PostProps} from "@/app/types/PostProps";
 
 export async function getUser(username: string): Promise<ProfileProps | null> {
     const collection = await getCollection(PROFILES_COLLECTION);
@@ -18,6 +17,7 @@ export async function getUser(username: string): Promise<ProfileProps | null> {
 
     //returns the given user with all of their information
     return {
+        githubId: user.githubId,
         username: user.username,
         picture: user.picture,
         bio: user.bio,
