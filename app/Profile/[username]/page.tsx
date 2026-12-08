@@ -11,7 +11,21 @@ export const dynamic = "force-dynamic";
 export default async function userProfile(){
 
     const session = await auth();
-    const username = session?.user?.username;
+    const username = session?.user?.name;
+
+    if(!username) {
+            console.log("No user found");
+            return null;
+        }
+
+    const user = await getUser(username);
+
+    if(!user) {
+        console.log("No user found");
+        return null;
+    }
+
+
 
     // const { username } = await params;
     // const user = await getUser(username);
@@ -28,7 +42,7 @@ export default async function userProfile(){
             <title>My Profile | Game Finder</title>
 
             {/* return the full profile */}
-            <ProfilePreview user = {username} />
+            <ProfilePreview user = {user} />
         </>
     )
 }
