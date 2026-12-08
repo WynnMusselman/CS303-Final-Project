@@ -70,7 +70,7 @@ export default function ProfilePage({ user }: { user: ProfileProps }){
                     //reverse posts array first so that newest posts are first
                     user.posts.toReversed().map((post: PostProps) => (
                         <PostStyled key = {post.id}>
-                            <PostPreview post={post} />
+                            <PostPreview post={post} selectedTag="" />
                         </PostStyled>
                     ))
                 }

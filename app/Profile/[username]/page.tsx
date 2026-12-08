@@ -20,13 +20,17 @@ export default async function userProfile({ params }: { params: Promise<{ userna
         return null;
     }
 
+    const posts = (await getAllPosts()).filter(
+        (post) => post.username === user.username
+    );
+
 
     return (
         <>
             <title>My Profile | WeGame</title>
 
             {/* return the full profile */}
-            <ProfilePreview user = {user} />
+            <ProfilePreview user ={{...user, posts}} />
         </>
     )
 }
