@@ -18,7 +18,8 @@ export default async function createNewPost(title: string, content: string, tag:
 
     // Use the signed-in user's ID before saving a post.
     const session = await auth();
-    const userId = session?.user?.id;
+    const user = session?.user;
+    const userId = user?.id;
 
     if (!userId) {
         redirect("/Login");

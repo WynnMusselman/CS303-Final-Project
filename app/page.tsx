@@ -14,7 +14,7 @@ export default async function Home() {
     return (
         <StyledHomeScreen>
             <header className="feedHeader">
-                <h1>Game Finder</h1>
+                <h1>WeGame</h1>
             </header>
             <AllPostsFeed posts={posts} />
         </StyledHomeScreen>
