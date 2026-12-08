@@ -62,7 +62,7 @@ export function SignIn() {
             <form
                 action={async () => {
                     "use server"
-                    await signIn("github", { redirectTo: "/"})
+                    await signIn("github", { redirectTo: "/CreateProfile"})
                 }}
             >
 
