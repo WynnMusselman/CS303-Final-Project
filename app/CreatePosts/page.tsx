@@ -22,8 +22,12 @@ export default async function CreatePostsPage() {
     }
 
     return (
-        <StyledCreatePostScreen>
-            <NewPostForm />
-        </StyledCreatePostScreen>
+        <>
+            <title>Create Profile | WeGame</title>
+
+            <StyledCreatePostScreen>
+                <NewPostForm />
+            </StyledCreatePostScreen>
+        </>
     );
 }

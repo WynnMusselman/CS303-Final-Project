@@ -50,25 +50,29 @@ const StyledImg = styled(Image)`
 
 export function SignIn() {
     return(
-        <StyledContainer>
-            <StyledText>
-                <h1>SignIn to Game Finder With GitHub!</h1>
-                <h2>Explore New Games and Share Your Favorites!</h2>
-                <h3>Click the button below to sign in!</h3>
-            </StyledText>
+        <>
+            <title>Create Profile | WeGame</title>
 
-            <StyledImg src={videoImg} alt="video game controller"/>
+            <StyledContainer>
+                <StyledText>
+                    <h1>SignIn to Game Finder With GitHub!</h1>
+                    <h2>Explore New Games and Share Your Favorites!</h2>
+                    <h3>Click the button below to sign in!</h3>
+                </StyledText>
 
-            <form
-                action={async () => {
-                    "use server"
-                    await signIn("github", { redirectTo: "/CreateProfile"})
-                }}
-            >
+                <StyledImg src={videoImg} alt="video game controller"/>
 
-                <StyledButton type="submit"><StyledButtonText>Sign In With GitHub</StyledButtonText></StyledButton>
-            </form>
-        </StyledContainer>
+                <form
+                    action={async () => {
+                        "use server"
+                        await signIn("github", { redirectTo: "/CreateProfile"})
+                    }}
+                >
+
+                    <StyledButton type="submit"><StyledButtonText>Sign In With GitHub</StyledButtonText></StyledButton>
+                </form>
+            </StyledContainer>
+        </>
 
     );
 }

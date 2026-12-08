@@ -13,7 +13,7 @@ export default async function CreatePostsPage() {
     return (
 
         <>
-            <title>Create Profile | Game Finder</title>
+            <title>Create Profile | WeGame</title>
 
             <NewProfileForm />
         </>

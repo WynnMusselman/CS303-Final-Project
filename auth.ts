@@ -13,5 +13,13 @@ export const {handlers, auth, signIn}=NextAuth(
     {
         adapter:MongoDBAdapter(client),
         providers: [GitHub],
+
+        callbacks: {
+            session({ session, user }) {
+                session.user.id = user.id;
+                return session;
+            }
+
+        }
     }
 )

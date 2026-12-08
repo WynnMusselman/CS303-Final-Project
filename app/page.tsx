@@ -12,11 +12,15 @@ export default async function Home() {
     const posts = await getAllPosts();
 
     return (
-        <StyledHomeScreen>
-            <header className="feedHeader">
-                <h1>WeGame</h1>
-            </header>
-            <AllPostsFeed posts={posts} />
-        </StyledHomeScreen>
+        <>
+            <title>Home | WeGame</title>
+
+            <StyledHomeScreen>
+                <header className="feedHeader">
+                    <h1>WeGame</h1>
+                </header>
+                <AllPostsFeed posts={posts} />
+            </StyledHomeScreen>
+        </>
     );
 }

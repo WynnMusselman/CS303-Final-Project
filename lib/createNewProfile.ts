@@ -7,10 +7,16 @@
 import getCollection, {POSTS_COLLECTION, PROFILES_COLLECTION} from "@/db";
 import {PostProps} from "@/app/types/PostProps";
 import {removeLeadingHash, trimText} from "@/lib/postText";
-// import { removeLeadingHash, trimText } from "@/lib/postText";
+import {auth} from "@/auth";
 
 export default async function createNewProfile(user_username: string, user_picture: string, user_bio: string) {
 
+    //github login info
+    const session = await auth();
+    if (!session?.user?.id) {
+        return {error: "You must be logged in to create a profile."};
+    }
+    const githubId = session.user.id;
 
     const cleanUsername = trimText(user_username);
     const cleanPicture = trimText(user_picture);
@@ -25,7 +31,7 @@ export default async function createNewProfile(user_username: string, user_pictu
     }
 
     const result = await profiles.insertOne({
-        //gitHubID: something here,
+        gitHubID: githubId,
         username: cleanUsername,
         picture: cleanPicture,
         bio: user_bio,

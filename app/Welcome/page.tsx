@@ -1,4 +1,4 @@
-//Worked on by Kelly Chen
+//Worked on by Kelly
 //Welcome page that the user sees when they pull up the application
 
 import Link from "next/link";
@@ -54,16 +54,19 @@ const StyledText = styled.div`
 
 export default function WelcomePage() {
     return(
-        <StyledContainer>
-            <h1>Welcome to WeGame!</h1>
-            <h3>A space for all your favorite games!</h3>
-            <h4>Post</h4>
-            <h4>Share</h4>
-            <h4>Connect</h4>
+        <>
+          <title>Welcome | WeGame</title>
+          <StyledContainer>
+              <h1>Welcome to WeGame!</h1>
+              <h3>A space for all your favorite games!</h3>
+              <h4>Post</h4>
+              <h4>Share</h4>
+              <h4>Connect</h4>
 
-            <StyledImg src={videoImg} alt="video game controller"/>
+                <StyledImg src={videoImg} alt="video game controller"/>
 
-            <StyledLink href="/"><StyledText>Click Here To See What Games People Are Playing!</StyledText></StyledLink>
-        </StyledContainer>
+                <StyledLink href="/"><StyledText>Click Here To See What Games People Are Playing!</StyledText></StyledLink>
+            </StyledContainer>
+        </>
     )
 }
