@@ -7,6 +7,7 @@
 import getCollection, {POSTS_COLLECTION, PROFILES_COLLECTION} from "@/db";
 import {PostProps} from "@/app/types/PostProps";
 import {removeLeadingHash, trimText} from "@/lib/postText";
+import {auth} from "@/auth";
 
 export default async function createNewProfile(user_username: string, user_picture: string, user_bio: string) {
 
