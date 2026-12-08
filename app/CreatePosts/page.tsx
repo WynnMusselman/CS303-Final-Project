@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { getPostAuthorUsername } from "@/lib/posts";
 import NewPostForm from "@/app/components/NewPostForm";
 import { StyledCreatePostScreen } from "@/app/components/styles/PostScreens";
+import {getUserFromGitHub} from "@/lib/users";
 
 // Display the new post form inside the create post page layout.
 export default async function CreatePostsPage() {
@@ -16,7 +17,7 @@ export default async function CreatePostsPage() {
         redirect("/Login");
     }
 
-    const username = await getPostAuthorUsername(userId);
+    const username = await getUserFromGitHub(userId);
     if (!username) {
         redirect("/CreateProfile");
     }

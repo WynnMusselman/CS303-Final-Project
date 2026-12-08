@@ -83,9 +83,6 @@ export default function NewPostForm() {
                 <button type="submit" className="button submitButton" disabled={isSubmitting}>
                     {isSubmitting ? "Posting…" : "Make Post"}
                 </button>
-                <Link className="button profileLink" href="/CreateProfile">
-                    Profile
-                </Link>
 
                 {savedId && (
                     <p role="status">
