@@ -235,7 +235,7 @@ export default function NewProfileForm() {
                     value="Submit"
                 >Submit</ButtonStyled>
 
-                <SuccessMessage href = {`http://localhost:3000/Profile/${username}`}>{profileCreated}</SuccessMessage>
+                <SuccessMessage href = {`/Profile/${username}`}>{profileCreated}</SuccessMessage>
             </FormStyled>
 
 
