@@ -1,7 +1,9 @@
 // File added by Jess
 
-import getCollection, { POSTS_COLLECTION } from "@/db";
+import { ObjectId } from "mongodb";
+import getCollection, { client, POSTS_COLLECTION } from "@/db";
 import type { PostProps, PostReaction } from "@/app/types/PostProps";
+import { getUserFromGitHub } from "@/lib/users";
 
 export function getReactionSummary(
     savedLikes: number | undefined,
@@ -44,4 +46,21 @@ export async function getAllPosts(viewerId?: string): Promise<PostProps[]> {
         tags: post.tags || [],
         ...getReactionSummary(post.likes, post.dislikes, post.reactions, viewerId),
     }));
+}
+
+export async function getPostAuthorUsername(userId: string): Promise<string | null> {
+    // Get the GitHub ID linked to the signed-in user's MongoDB ID.
+    const account = await client.db().collection("account").findOne(
+        { provider: "github", userId: new ObjectId(userId) },
+        { projection: { providerAccountId: 1 } }
+    );
+
+    const githubId = account?.providerAccountId;
+    if (typeof githubId !== "string" || !githubId) {
+        return null;
+    }
+
+    const profile = await getUserFromGitHub(githubId);
+    const username = profile?.username;
+    return typeof username === "string" && username ? username : null;
 }
