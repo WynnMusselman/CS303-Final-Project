@@ -55,7 +55,7 @@ const StyledText = styled.div`
 export default function WelcomePage() {
     return(
         <StyledContainer>
-            <h1>Welcome to Game Finder!</h1>
+            <h1>Welcome to WeGame!</h1>
             <h3>A space for all your favorite games!</h3>
             <h4>Post</h4>
             <h4>Share</h4>
