@@ -7,6 +7,7 @@ import { getPostAuthorUsername } from "@/lib/posts";
 import { removeLeadingHash, trimText } from "@/lib/postText";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import {PostReaction} from "@/app/types/PostProps";
 
 export default async function createNewPost(title: string, content: string, tag: string) {
     if (typeof title !== "string" || typeof content !== "string" || typeof tag !== "string") {
@@ -67,11 +68,10 @@ export default async function createNewPost(title: string, content: string, tag:
 
     const posts = await getCollection(POSTS_COLLECTION);
     const result = await posts.insertOne({
-        username,
-        userId,
+        username: username,
         title: cleanTitle,
         content: cleanContent,
-        tags,
+        tags: tags,
         likes: 0,
         dislikes: 0,
     });
