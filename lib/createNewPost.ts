@@ -2,11 +2,12 @@
 
 "use server";
 
-import getCollection, { POSTS_COLLECTION } from "@/db";
+import getCollection, { POSTS_COLLECTION, PROFILES_COLLECTION } from "@/db";
 import { getPostAuthorUsername } from "@/lib/posts";
 import { removeLeadingHash, trimText } from "@/lib/postText";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import {getUserFromGitHub} from "@/lib/users";
 
 export default async function createNewPost(title: string, content: string, tag: string) {
     if (typeof title !== "string" || typeof content !== "string" || typeof tag !== "string") {
@@ -60,25 +61,37 @@ export default async function createNewPost(title: string, content: string, tag:
     }
 
     // Use the profile name for the author and the session ID for ownership.
-    const username = await getPostAuthorUsername(userId);
-    if (!username) {
+    const profile = await getUserFromGitHub(userId);
+    if (!profile?.username) {
         redirect("/CreateProfile");
     }
 
+    const username = profile.username;
     const posts = await getCollection(POSTS_COLLECTION);
-    const result = await posts.insertOne({
+
+    const userNewPost = {
         username,
-        userId,
         title: cleanTitle,
         content: cleanContent,
         tags,
         likes: 0,
         dislikes: 0,
-    });
+    };
+
+    // insert the new post to the posts collection
+    const result = await posts.insertOne(userNewPost);
 
     if (!result.acknowledged) {
         throw new Error("MongoDB did not acknowledge the insert");
     }
 
+    //insert the new post to the user's profile array
+    const profiles = await getCollection(PROFILES_COLLECTION);
+    await profiles.updateOne(
+        { username },
+        { $push: { posts: userNewPost } }
+    );
+
     return { id: result.insertedId.toHexString() };
+
 }
