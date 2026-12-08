@@ -25,3 +25,22 @@ export async function getUser(username: string): Promise<ProfileProps | null> {
         liked_tags: user.liked_tags,
     };
 }
+
+export async function getUserFromGitHub(githubId: string){
+    const collection = await getCollection(PROFILES_COLLECTION);
+    const user = await collection.findOne({githubId});
+
+    if(!user) {
+        console.log("No user found");
+        return null;
+    }
+
+    //returns the given user with all of their information
+    return {
+        username: user.username,
+        picture: user.picture,
+        bio: user.bio,
+        posts: user.posts,
+        liked_tags: user.liked_tags,
+    };
+}
