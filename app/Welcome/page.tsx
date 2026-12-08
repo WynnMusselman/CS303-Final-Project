@@ -19,14 +19,17 @@ const StyledContainer = styled.div`
     
     h1{
         font-size: 3rem;
+        font-family: "Mouse Memoirs", "Arial Narrow", sans-serif;
     }
     
     h3{
         font-size: 2rem;
+        font-family: "Mouse Memoirs", "Arial Narrow", sans-serif;
     }
     
     h4{
         font-size: 1.5rem;
+        font-family: "Mouse Memoirs", "Arial Narrow", sans-serif;
     }
 `
 
