@@ -60,26 +60,25 @@ const StyledLink = styled(Link)`
 
 
 export default async function Nav(){
-    //const session = await auth();
+    const session = await auth();
 
     return(
         <StyledNav>
             <StyledUl>
-                {/*{!session?.user ? (*/}
-                {/*    <>*/}
-                {/*        <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>*/}
-                {/*        <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>*/}
-                {/*        <StyledLi><StyledLink href = "/Login">Login</StyledLink></StyledLi>*/}
-                {/*    </>*/}
+                {!session?.user ?
+                    <>
+                        <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>
+                        <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>
+                        <StyledLi><StyledLink href = "/Login">Login</StyledLink></StyledLi>
+                    </>
 
-                {/*) : (*/}
-                {/*        <>*/}
-                {/*            <StyledLi><Link href="/Welcome">Welcome</Link></StyledLi>*/}
-                {/*            <StyledLi><Link href = "/">Home</Link></StyledLi>*/}
-                {/*            <StyledLi><StyledLink href = "/Profile">Profile</StyledLink></StyledLi>*/}
-                {/*        </>*/}
-                {/*    )*/}
-                {/*}*/}
+                 :
+                        <>
+                            <StyledLi><Link href="/Welcome">Welcome</Link></StyledLi>
+                            <StyledLi><Link href = "/">Home</Link></StyledLi>
+                            <StyledLi><StyledLink href = "/Profile">Profile</StyledLink></StyledLi>
+                        </>
+                }
                 <>
                     <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>
                     <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>
