@@ -2,7 +2,7 @@
 
 "use server";
 
-import getCollection, { POSTS_COLLECTION, PROFILES_COLLECTION } from "@/db";
+import getCollection, { POSTS_COLLECTION } from "@/db";
 import { getPostAuthorUsername } from "@/lib/posts";
 import { removeLeadingHash, trimText } from "@/lib/postText";
 import { redirect } from "next/navigation";
@@ -84,13 +84,6 @@ export default async function createNewPost(title: string, content: string, tag:
     if (!result.acknowledged) {
         throw new Error("MongoDB did not acknowledge the insert");
     }
-
-    //insert the new post to the user's profile array
-    const profiles = await getCollection(PROFILES_COLLECTION);
-    await profiles.updateOne(
-        { username },
-        { $push: { posts: userNewPost } }
-    );
 
     return { id: result.insertedId.toHexString() };
 
