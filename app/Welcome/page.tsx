@@ -1,4 +1,4 @@
-//Worked on by Kelly Chen
+//Worked on by Kelly
 //Welcome page that the user sees when they pull up the application
 
 import Link from "next/link";
