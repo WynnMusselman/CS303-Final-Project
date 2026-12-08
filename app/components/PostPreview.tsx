@@ -15,7 +15,7 @@ const StyledCard = styled(Link)`
     padding: 24px;
     background-color: #d9d9d9;
     color: inherit;
-    font-family: Arial, sans-serif;
+    font-family: monospace;
     text-decoration: none;
     overflow-wrap: anywhere;
 

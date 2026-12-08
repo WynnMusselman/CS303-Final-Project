@@ -11,7 +11,7 @@ const StyledPostScreen = styled.main`
     padding: 2.5rem 5% 3rem;
     color: #111;
     background: #e7faff;
-    font-family: Arial, sans-serif;
+    font-family: monospace;
 
     .button {
         display: inline-block;
