@@ -50,9 +50,12 @@ export async function getAllPosts(viewerId?: string): Promise<PostProps[]> {
 
 export async function getPostAuthorUsername(userId: string): Promise<string | null> {
     // Get the GitHub ID linked to the signed-in user's MongoDB ID.
+    // const account = await client.db().collection("accounts").findOne(
+    //     { provider: "github", userId: new ObjectId(userId) },
+    //     { projection: { providerAccountId: 1 } }
+    // );
     const account = await client.db().collection("accounts").findOne(
-        { provider: "github", userId: new ObjectId(userId) },
-        { projection: { providerAccountId: 1 } }
+        { userId }
     );
 
     const githubId = account?.providerAccountId;
