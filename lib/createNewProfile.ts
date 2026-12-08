@@ -31,7 +31,7 @@ export default async function createNewProfile(user_username: string, user_pictu
     }
 
     const result = await profiles.insertOne({
-        gitHubID: githubId,
+        githubId: githubId,
         username: cleanUsername,
         picture: cleanPicture,
         bio: user_bio,

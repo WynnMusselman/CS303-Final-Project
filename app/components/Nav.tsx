@@ -76,6 +76,7 @@ export default async function Nav(){
 
         if(profile){
             username = profile.username;
+            console.log(profile)
         }
     }
 
