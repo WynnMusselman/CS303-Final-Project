@@ -188,7 +188,7 @@ export default function NewProfileForm() {
 
                 {/*input username*/}
                 <InputContainer>
-                    <LabelStyled htmlFor="username">Enter a <strong>unique</strong> Display Name: </LabelStyled>
+                    <LabelStyled htmlFor="username">Enter a <strong>unique</strong>Username: </LabelStyled>
                     <InputStyled
                         type="text"
                         name="username"

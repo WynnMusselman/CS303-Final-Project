@@ -37,6 +37,7 @@ export async function getUserFromGitHub(githubId: string){
 
     //returns the given user with all of their information
     return {
+        githubId: user.githubId,
         username: user.username,
         picture: user.picture,
         bio: user.bio,

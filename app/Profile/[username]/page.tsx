@@ -8,33 +8,17 @@ import {getAllPosts} from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
-export default async function userProfile(){
+export default async function userProfile({ params }: { params: Promise<{ username: string }> }){
 
-    const session = await auth();
-    const username = session?.user?.name;
 
-    if(!username) {
-            console.log("No user found");
-            return null;
-        }
-
+    const { username } = await params;
     const user = await getUser(username);
 
+    //if no profile with that username exists
     if(!user) {
         console.log("No user found");
         return null;
     }
-
-
-
-    // const { username } = await params;
-    // const user = await getUser(username);
-    //
-    // //if no profile with that username exists
-    // if(!user) {
-    //     console.log("No user found");
-    //     return null;
-    // }
 
 
     return (
