@@ -61,9 +61,9 @@ export default async function createNewPost(title: string, content: string, tag:
 
     // Use the profile name for the author and the session ID for ownership.
     const username = await getPostAuthorUsername(userId);
-    if (!username) {
-        redirect("/CreateProfile");
-    }
+    // if (!username) {
+    //     redirect("/CreateProfile");
+    // }
 
     const posts = await getCollection(POSTS_COLLECTION);
     const result = await posts.insertOne({
