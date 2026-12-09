@@ -88,8 +88,8 @@ export default async function Nav(){
 
                  :
                         <>
-                            <StyledLi><Link href="/Welcome">Welcome</Link></StyledLi>
-                            <StyledLi><Link href = "/">Home</Link></StyledLi>
+                            <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>
+                            <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>
                             <StyledLi><StyledLink href = {`/Profile/${username}`}>Profile</StyledLink></StyledLi>
                             <StyledLi><StyledLink href = "/CreatePosts">Create Post</StyledLink></StyledLi>
                         </>
