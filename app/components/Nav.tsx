@@ -1,4 +1,4 @@
-//Worked on by Kelly Chen
+//Worked on by Kelly
 
 //Different nav bars for when the user is signed in and for when they are not signed in
 //When the user is not signed in then the page will display --> Main Feed/Home, Login
@@ -64,11 +64,6 @@ export default async function Nav(){
     const session = await auth();
     const user = session?.user;
 
-    // if(!user) {
-    //     console.log("No user found");
-    //     return null;
-    // }
-
     let username = null;
 
     if(user && typeof user.id === "string"){
@@ -79,8 +74,6 @@ export default async function Nav(){
             console.log(profile)
         }
     }
-
-
 
 
     return(
@@ -101,12 +94,7 @@ export default async function Nav(){
                             <StyledLi><StyledLink href = "/CreatePosts">Create Post</StyledLink></StyledLi>
                         </>
                 }
-                {/*<>*/}
-                {/*    <StyledLi><StyledLink href="/Welcome">Welcome</StyledLink></StyledLi>*/}
-                {/*    <StyledLi><StyledLink href = "/">Home</StyledLink></StyledLi>*/}
-                {/*    <StyledLi><StyledLink href = "/Login">Login</StyledLink></StyledLi>*/}
-                {/*    <StyledLi><StyledLink href = "/CreatePosts">Create Post</StyledLink></StyledLi>*/}
-                {/*</>*/}
+
             </StyledUl>
         </StyledNav>
     )

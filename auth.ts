@@ -1,4 +1,4 @@
-//Created by Kelly Chen
+//Created by Kelly
 //I referenced the OAuth with GitHub documentation to implement auth.ts --> https://authjs.dev/guides/configuring-github
 
 import NextAuth from "next-auth";

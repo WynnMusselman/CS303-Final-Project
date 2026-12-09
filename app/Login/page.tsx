@@ -1,4 +1,4 @@
-//Worked on by Kelly Chen
+//Worked on by Kelly
 //I approached the user login page by reading and understanding the documentation
 //from Auth.js --> https://authjs.dev/getting-started/session-management/login
 

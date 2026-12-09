@@ -1,3 +1,5 @@
+//Worked on by Kelly
+
 export default function Footer() {
     return(
         <footer>
