@@ -2,7 +2,7 @@ import NewProfileForm from "@/app/components/NewProfileForm";
 import {auth} from "@/auth";
 import {redirect} from "next/navigation";
 
-export default async function CreatePostsPage() {
+export default async function CreateProfilePage() {
     const session = await auth();
 
     // Checking if the user is signed in; if not, redirect to log in page
