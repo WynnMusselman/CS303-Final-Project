@@ -1,4 +1,4 @@
-//Worked on by Kelly Chen
+//Worked on by Kelly
 //I also designed and prototyped the application on FIGMA as well as made the presentation slides with CANVA
 
 import styled from "styled-components";

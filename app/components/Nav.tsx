@@ -64,6 +64,7 @@ export default async function Nav(){
     const session = await auth();
     const user = session?.user;
 
+    //Need to check if the user has already made a profile
     let username = null;
 
     if(user && typeof user.id === "string"){
