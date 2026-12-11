@@ -1,8 +1,8 @@
 //Worked on by Kelly
 
 //Different nav bars for when the user is signed in and for when they are not signed in
-//When the user is not signed in then the page will display --> Main Feed/Home, Login
-//When the user is signed in then the page will display --> Main Feed/Home, Profile
+//When the user is not signed in then the page will display --> Welcome, Main Feed/Home, Login
+//When the user is signed in then the page will display --> Welcome, Main Feed/Home, Profile, Make Post
 //Home --> main feed where user can search posts and see feed of posts
 
 //I referenced GitHub + Auth.js documentation for the logic of when the user is logged in or not and that is why
@@ -74,7 +74,6 @@ export default async function Nav(){
             console.log(profile)
         }
     }
-
 
     return(
         <StyledNav>

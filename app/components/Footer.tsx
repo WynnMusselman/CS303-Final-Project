@@ -1,4 +1,5 @@
 //Worked on by Kelly
+//Created the footer
 
 export default function Footer() {
     return(

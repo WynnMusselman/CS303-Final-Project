@@ -65,7 +65,7 @@ export function SignIn() {
                 <form
                     action={async () => {
                         "use server"
-                        await signIn("github", { redirectTo: "/CreateProfile"})
+                        await signIn("github", { redirectTo: "/CreateProfile"}) //upon sign in the user will be redirected to create their own profile
                     }}
                 >
 
